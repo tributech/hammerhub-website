@@ -1,0 +1,61 @@
+---
+/** Why PLAY exists: for the games people can't play in person. */
+import { Image } from 'astro:assets';
+import paintedArmies from '../assets/photos/tournament-table.jpg';
+import { GALLERY_URL } from '../links';
+
+const REASONS = [
+  {
+    name: 'You have an event coming up',
+    text: 'Get practice games in before the weekend, on the maps you will play.',
+  },
+  {
+    name: 'Your opponent is in another country',
+    text: 'Play the friend who moved away, or someone you have only met online.',
+  },
+  {
+    name: 'You are choosing your next army',
+    text: 'Try the list first. Then put the hundreds of hours into building and painting an army you know you want.',
+  },
+];
+---
+
+<section class="band">
+  <div class="shell">
+    <h2 class="title">We want more people playing more tabletop games</h2>
+    <div class="mt-6 grid gap-x-18 gap-y-5 text-lg text-soft lg:grid-cols-2">
+      <p>
+        That means painting, hobbying, playing and, most importantly, meeting new people. Tabletop gaming is a game for
+        life, and the best place for it is a real table with someone across from you.
+      </p>
+      <p>
+        PLAY is for the times you can't get to one. It doesn't replace the models on your shelf. It gives you more
+        reasons to buy, build and paint the next ones, and more people to play them against.
+      </p>
+    </div>
+    <dl class="mt-12 grid gap-8 md:grid-cols-3">
+      {
+        REASONS.map(({ name, text }) => (
+          <div class="border-t-3 border-gold pt-5">
+            <dt class="text-xl font-extrabold text-white">{name}</dt>
+            <dd class="mt-2 text-soft">{text}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <a href={GALLERY_URL} class="group mt-14 grid overflow-hidden rounded-xl bg-raised lg:grid-cols-[1.5fr_1fr]">
+      <Image
+        src={paintedArmies}
+        alt="Painted dwarfs and monsters on a table at a tournament"
+        widths={[480, 800, 1200]}
+        sizes="(min-width: 1024px) 60vw, 100vw"
+        class="h-72 w-full object-cover lg:h-96"
+      />
+      <div class="flex flex-col justify-center p-8 md:p-10">
+        <h3 class="font-brand text-3xl text-white">Then build the real thing</h3>
+        <p class="mt-3 text-soft">No screen beats your own painted army on a real table. See what players have built in the Old World Rankings gallery.</p>
+        <span class="mt-5 font-bold text-beta group-hover:underline">Open the gallery</span>
+      </div>
+    </a>
+  </div>
+</section>

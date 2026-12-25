@@ -41,6 +41,8 @@ Colours are the `@theme` tokens in `src/styles/global.css`. Shared classes there
 
 ## Copy
 - Never say or suggest that a game or its publisher is joining or working with HammerHub. Say what we are building.
+- The mission leads: more people playing more tabletop games, and meeting each other. PLAY adds to in-person play and to
+  building and painting real armies. Never present it as a replacement or a cheaper option.
 - Only call something live when people can use it. The stages are Live, Beta, In development and Planned.
 
 ## Environment Variables

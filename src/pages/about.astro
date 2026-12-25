@@ -1,4 +1,5 @@
 ---
+import Maker from '../components/Maker.astro';
 import Status, { type Stage } from '../components/Status.astro';
 import Page from '../layouts/Page.astro';
 
@@ -31,6 +32,11 @@ const QUESTIONS = [
     answer: 'No. It stays Old World Rankings, on the same site and with the same account.',
   },
   {
+    ask: 'Does PLAY replace playing in person?',
+    answer:
+      'No. It is there to get more people to real tables. You practise, try a list and meet opponents online, then build and paint the army and play it in person.',
+  },
+  {
     ask: 'Do I need a new account for PLAY?',
     answer: 'No. You sign in to PLAY with your Old World Rankings account.',
   },
@@ -48,13 +54,14 @@ const QUESTIONS = [
 
 <Page
   title="About | HammerHub"
-  description="HammerHub is the company and the platform behind Old World Rankings and PLAY."
+  description="HammerHub wants more people playing more tabletop games. Meet the person behind it, Old World Rankings and PLAY."
 >
   <section class="pt-10 pb-18 md:pt-40">
     <div class="shell">
-      <h1 class="headline max-w-[17ch]">We build the platform behind the games you play</h1>
+      <h1 class="headline max-w-[17ch]">More people, playing more tabletop games</h1>
       <p class="lead">
-        HammerHub is the company and the platform. Old World Rankings and PLAY are what we've built on it so far.
+        That's what HammerHub is for. We want to see people painting, hobbying, playing and, most importantly, meeting new
+        people. Old World Rankings and PLAY are what we've built towards it so far.
       </p>
       <div class="mt-16 rounded-xl bg-raised p-7 md:p-9">
         <div class="mb-7 flex items-center gap-4">
@@ -80,6 +87,8 @@ const QUESTIONS = [
       </div>
     </div>
   </section>
+
+  <Maker />
 
   <section class="band bg-deep">
     <div class="shell">
