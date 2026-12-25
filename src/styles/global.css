@@ -69,11 +69,15 @@ a {
     @apply mt-4 max-w-[60ch] text-lg text-soft;
   }
   .btn-main,
+  .btn-pro,
   .btn-quiet {
     @apply inline-flex min-h-12 items-center justify-center rounded-md px-5 font-bold whitespace-nowrap transition-colors;
   }
   .btn-main {
     @apply bg-primary text-primary-foreground hover:bg-beta;
+  }
+  .btn-pro {
+    @apply bg-gold text-primary-foreground hover:bg-[#ffd58a];
   }
   .btn-quiet {
     @apply border border-control bg-deep/60 text-foreground hover:border-soft hover:text-white;

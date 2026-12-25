@@ -3,7 +3,7 @@ import { OWR_URL } from '../links';
 
 const PAGES = [
   { href: '/tournaments', label: 'Tournaments' },
-  { href: '/play', label: 'PLAY' },
+  { href: '/play', label: 'PLAY', accent: true },
   { href: '/games', label: 'Games' },
   { href: '/organisers', label: 'For organisers' },
   { href: '/about', label: 'About' },
@@ -19,17 +19,27 @@ const path = Astro.url.pathname;
     </a>
     <nav aria-label="Main" class="flex flex-wrap gap-x-7 gap-y-1 font-semibold md:ml-auto">
       {
-        PAGES.map(({ href, label }) => (
+        PAGES.map(({ href, label, accent }) => (
           <a
             href={href}
             aria-current={path.startsWith(href) ? 'page' : undefined}
-            class="border-b-2 border-transparent py-2 text-[15px] text-soft hover:text-white aria-[current]:border-primary aria-[current]:text-white"
+            class:list={[
+              'border-b-2 border-transparent py-2 text-[15px] aria-[current]:border-primary',
+              accent ? 'font-extrabold text-primary hover:text-beta' : 'text-soft hover:text-white aria-[current]:text-white',
+            ]}
           >
             {label}
           </a>
         ))
       }
+      <a
+        href="/pro"
+        aria-current={path.startsWith('/pro') ? 'page' : undefined}
+        class="border-b-2 border-transparent py-2 text-[15px] font-extrabold text-gold hover:text-white aria-[current]:border-gold"
+      >
+        Go Pro
+      </a>
     </nav>
-    <a href={OWR_URL} class="btn-quiet hidden text-[15px] lg:inline-flex">Go to Old World Rankings</a>
+    <a href={OWR_URL} class="btn-quiet hidden text-[15px] xl:inline-flex">Go to Old World Rankings</a>
   </div>
 </header>

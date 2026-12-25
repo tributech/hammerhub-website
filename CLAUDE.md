@@ -30,7 +30,7 @@ src/
 │   └── Page.astro             # Layout plus Header and Footer
 ├── links.ts                   # Addresses of OWR and PLAY
 ├── pages/
-│   ├── index.astro, tournaments.astro, play.astro, organisers.astro, about.astro, privacy.astro
+│   ├── index.astro, tournaments.astro, play.astro, organisers.astro, about.astro, pro.astro, privacy.astro
 │   └── games/                 # Index, the-old-world, kings-of-war, the-9th-age
 └── styles/global.css          # Theme colours and shared classes
 ```
