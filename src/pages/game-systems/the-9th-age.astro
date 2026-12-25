@@ -1,0 +1,40 @@
+---
+import hero from '../../assets/shots/tomb-kings-catapult-raid-catapult.webp';
+import battle from '../../assets/shots/tomb-kings-v-vampires-chariots.webp';
+import AskForm from '../../components/AskForm.astro';
+import PageHero from '../../components/PageHero.astro';
+import PictureBeside from '../../components/PictureBeside.astro';
+import PlannedGame from '../../components/PlannedGame.astro';
+import Page from '../../layouts/Page.astro';
+---
+
+<Page
+  title="The 9th Age | HammerHub"
+  description="We are building online play and army lists for The 9th Age. Leave your email to hear when the first tables open."
+>
+  <PageHero
+    title="We’re building PLAY for The 9th Age"
+    text="It isn’t ready yet. Tournaments and rankings come later."
+    picture={hero}
+    position="center top"
+    caption="Pictured: an Undying Dynasties Charnel Catapult, with Vampire Spawn and Dire Wolves closing in."
+  >
+    <a href="#ask" class="btn-main">Tell me when it opens</a>
+    <a href="/play" class="btn-quiet">See PLAY</a>
+  </PageHero>
+  <PlannedGame play="Ranks and files, wheels and charges, on the same 3D table." />
+  <PictureBeside
+    title="Undying Dynasties against Vampire Covenant"
+    text="Skeleton Chariots and Skeleton Warriors face Barrow Knights, with Dire Wolves on the far flank. Units keep their ranks and files, just as they do on a real table."
+    picture={battle}
+    alt="Skeleton chariots beside a block of skeleton infantry, facing dark armoured cavalry"
+    credit="Models by Crab Miniatures, on the PLAY table as it is today."
+    deep
+  />
+  <AskForm
+    title="Help us test The 9th Age"
+    text="Leave your email and we’ll invite you when the first tables open."
+    button="Tell me when it opens"
+    game="The 9th Age"
+  />
+</Page>

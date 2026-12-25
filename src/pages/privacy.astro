@@ -1,19 +1,16 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Nav from '../components/Nav.astro';
-import Footer from '../components/Footer.astro';
+import Page from '../layouts/Page.astro';
 ---
 
-<Layout
-  title="Privacy & Disclaimers — HammerHub"
+<Page
+  title="Privacy & Disclaimers | HammerHub"
   description="Privacy policy and disclaimers for HammerHub."
 >
-  <Nav />
-  <main class="pt-24 pb-20">
+  <div class="pt-10 pb-20 md:pt-40">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
       <h1 class="text-3xl font-bold text-white mb-8">Privacy &amp; Disclaimers</h1>
 
-      <div class="prose prose-invert max-w-none text-hh-text-muted leading-relaxed space-y-6">
+      <div class="prose prose-invert max-w-none text-soft leading-relaxed space-y-6">
         <section>
           <h2 class="text-xl font-semibold text-white mb-3">Privacy Policy</h2>
           <p>
@@ -23,7 +20,7 @@ import Footer from '../components/Footer.astro';
           </p>
           <p>
             You can unsubscribe at any time by clicking the unsubscribe link in any email we send you,
-            or by contacting us at <a href="mailto:privacy@hammerhub.com" class="text-hh-cyan hover:underline">privacy@hammerhub.com</a>.
+            or by contacting us at <a href="mailto:privacy@hammerhub.com" class="text-beta hover:underline">privacy@hammerhub.com</a>.
           </p>
         </section>
 
@@ -52,13 +49,12 @@ import Footer from '../components/Footer.astro';
           <h2 class="text-xl font-semibold text-white mb-3">Contact</h2>
           <p>
             For any privacy-related queries, contact us at{' '}
-            <a href="mailto:privacy@hammerhub.com" class="text-hh-cyan hover:underline">privacy@hammerhub.com</a>.
+            <a href="mailto:privacy@hammerhub.com" class="text-beta hover:underline">privacy@hammerhub.com</a>.
           </p>
         </section>
 
-        <p class="text-hh-text-dim text-sm">Last updated: February 2026</p>
+        <p class="text-muted-foreground text-sm">Last updated: February 2026</p>
       </div>
     </div>
-  </main>
-  <Footer />
-</Layout>
+  </div>
+</Page>

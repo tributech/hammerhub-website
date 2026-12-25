@@ -1,0 +1,122 @@
+---
+import Maker from '../components/Maker.astro';
+import OwrLogo from '../components/OwrLogo.astro';
+import Status, { type Stage } from '../components/Status.astro';
+import Page from '../layouts/Page.astro';
+
+const PRODUCTS: { href: string; name: string; stage: Stage; status: string; text: string }[] = [
+  {
+    href: '/old-world-rankings',
+    name: 'Old World Rankings',
+    stage: 'Live',
+    status: 'Live',
+    text: 'Tournaments, rankings and Battle Builder for The Old World.',
+  },
+  {
+    href: '/play',
+    name: 'PLAY',
+    stage: 'Beta',
+    status: 'In beta',
+    text: 'The 3D online table for games on square bases.',
+  },
+  {
+    href: '/game-systems',
+    name: 'More game systems',
+    stage: 'In development',
+    status: 'Building for Kings of War and The 9th Age',
+    text: 'The same tools, with each game system’s own rules and lists.',
+  },
+];
+const QUESTIONS = [
+  {
+    ask: 'Is Old World Rankings changing its name?',
+    answer: 'No. It stays Old World Rankings, on the same site and with the same account.',
+  },
+  {
+    ask: 'Does PLAY replace playing in person?',
+    answer:
+      'No. It is there to get more people to real tables. You practise, try a list and meet opponents online, then build and paint the army and play it in person.',
+  },
+  {
+    ask: 'Does PLAY know the rules of my game system?',
+    answer:
+      "No. PLAY is a tabletop simulator. It gives you the table, models, scenery, measuring and dice. You and your opponent play the rules, with your own rulebooks.",
+  },
+  {
+    ask: 'Do I need a new account for PLAY?',
+    answer: 'No. You sign in to PLAY with your Old World Rankings account.',
+  },
+  {
+    ask: 'Will you add my game system?',
+    answer: 'We choose from what players and organisers ask for.',
+    link: { href: '/game-systems#ask', label: 'Tell us what you play' },
+  },
+  {
+    ask: 'Do you work with the game publishers?',
+    answer: 'We are independent. No game publisher owns, runs or endorses HammerHub.',
+  },
+];
+---
+
+<Page
+  title="About | HammerHub"
+  description="HammerHub wants more people playing more tabletop games. Meet the person behind it, Old World Rankings and PLAY."
+>
+  <section class="pt-10 pb-18 md:pt-40">
+    <div class="shell">
+      <h1 class="headline max-w-[17ch]">More people, playing more tabletop games</h1>
+      <p class="lead">
+        That's what HammerHub is for. We want to see people painting, hobbying, playing and, most importantly, meeting new
+        people. Old World Rankings and PLAY are what we've built towards it so far.
+      </p>
+      <div class="mt-16 rounded-xl bg-raised p-7 md:p-9">
+        <div class="mb-7 flex items-center gap-4">
+          <img src="/images/hammerhub-mark.svg" alt="" class="h-14 w-auto" />
+          <div>
+            <h2 class="font-brand text-3xl text-white">HammerHub</h2>
+            <p class="text-soft">Events, rankings, army lists and online play for tabletop wargames</p>
+          </div>
+        </div>
+        <div class="grid gap-5 lg:grid-cols-3">
+          {
+            PRODUCTS.map(({ href, name, stage, status, text }) => (
+              <a href={href} class="rounded-lg border border-line bg-background p-7 text-soft hover:border-soft">
+                {name === 'Old World Rankings' && <OwrLogo class="float-right -mt-2 -mr-2 ml-3 size-20" />}
+                <h3 class="font-brand text-2xl text-white">{name}</h3>
+                <p class="mt-1 text-[15px]">
+                  <Status stage={stage}>{status}</Status>
+                </p>
+                <p class="mt-3">{text}</p>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Maker />
+
+  <section class="band bg-deep">
+    <div class="shell">
+      <h2 class="title mb-8">Questions we get</h2>
+      <dl>
+        {
+          QUESTIONS.map(({ ask, answer, link }) => (
+            <div class="grid gap-x-12 gap-y-3 border-t border-line py-6 lg:grid-cols-[1fr_1.6fr]">
+              <dt class="text-lg font-bold text-white">{ask}</dt>
+              <dd class="text-soft">
+                {answer}
+                {link && (
+                  <a href={link.href} class="text-link">
+                    {link.label}
+                  </a>
+                )}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+</Page>

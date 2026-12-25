@@ -1,0 +1,79 @@
+---
+interface Props {
+  title: string;
+  text: string;
+  button: string;
+  game?: string;
+  deep?: boolean;
+}
+
+const GAMES = [
+  'Kings of War',
+  'The 9th Age',
+  'Warhammer 40,000',
+  'Age of Sigmar',
+  'Conquest',
+  'Star Wars: Legion',
+  'The Horus Heresy',
+  'A Song of Ice and Fire',
+  'Another game system',
+];
+const { title, text, button, game = GAMES[0], deep = false } = Astro.props;
+---
+
+<section id="ask" class:list={['band', deep && 'bg-deep']}>
+  <div class="shell grid items-center gap-x-18 gap-y-10 lg:grid-cols-2">
+    <div>
+      <h2 class="title">{title}</h2>
+      <p class="lead">{text}</p>
+    </div>
+    <div>
+      <form
+        id="notify-form"
+        name="notify"
+        method="POST"
+        data-netlify="true"
+        data-netlify-honeypot="bot-field"
+        class="flex flex-col gap-3.5 font-semibold"
+      >
+        <input type="hidden" name="form-name" value="notify" />
+        <label class="hidden">Leave this empty <input name="bot-field" /></label>
+        <label>
+          Your game system
+          <select name="game" class="field">
+            {GAMES.map((name) => <option selected={name === game}>{name}</option>)}
+          </select>
+        </label>
+        <label>
+          Email
+          <input type="email" name="email" required autocomplete="email" placeholder="you@example.com" class="field" />
+        </label>
+        <button type="submit" class="btn-main cursor-pointer self-start">{button}</button>
+      </form>
+      <p id="notify-result" role="status" class="mt-3 font-semibold text-beta"></p>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#notify-form');
+  const result = document.querySelector<HTMLElement>('#notify-result');
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const fields = new URLSearchParams(new FormData(form) as unknown as Record<string, string>);
+    const sent = await fetch(window.location.pathname, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: fields.toString(),
+    }).then(
+      (response) => response.ok,
+      () => false,
+    );
+    if (!result) return;
+    result.textContent = sent
+      ? "Thanks. We'll email you when there is news."
+      : "That didn't send. Please try again.";
+    form.hidden = sent;
+  });
+</script>

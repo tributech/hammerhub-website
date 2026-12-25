@@ -1,0 +1,26 @@
+---
+/** What exists so far for a game we are still building. */
+import StatusList from './StatusList.astro';
+
+interface Props {
+  /** What PLAY will do for this game. */
+  play: string;
+}
+
+const { play } = Astro.props;
+---
+
+<StatusList
+  title="What we’re building"
+  rows={[
+    { name: 'PLAY', stage: 'In development', text: play, link: { href: '/play', label: 'See PLAY' } },
+    { name: 'Army lists', stage: 'In development', text: 'Build your army in Battle Builder and bring it to the table.' },
+    {
+      name: 'Tournaments',
+      stage: 'Planned',
+      text: 'Registration, pairings and standings, after PLAY.',
+      link: { href: '/organisers', label: 'For organisers' },
+    },
+    { name: 'Rankings', stage: 'Planned', text: 'These start with the first tournaments.' },
+  ]}
+/>

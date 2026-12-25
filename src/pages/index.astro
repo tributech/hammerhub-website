@@ -1,22 +1,165 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Nav from '../components/Nav.astro';
-import HeroSection from '../components/HeroSection.astro';
-import FeaturesSection from '../components/FeaturesSection.astro';
-import AlreadyLiveSection from '../components/AlreadyLiveSection.astro';
-import GameSystemsSection from '../components/GameSystemsSection.astro';
-import EmailSignupSection from '../components/EmailSignupSection.astro';
-import Footer from '../components/Footer.astro';
+import { Image } from 'astro:assets';
+import desertTable from '../assets/photos/desert-table.jpg';
+import eventGame from '../assets/photos/event-game.jpg';
+import tournamentTable from '../assets/photos/tournament-table.jpg';
+import dragons from '../assets/shots/cathay-v-chaos-dragons.webp';
+import AskForm from '../components/AskForm.astro';
+import Backdrop from '../components/Backdrop.astro';
+import OwrLogo from '../components/OwrLogo.astro';
+import OwrNumbers from '../components/OwrNumbers.astro';
+import Status, { type Stage } from '../components/Status.astro';
+import Page from '../layouts/Page.astro';
+
+const DOORS = [
+  {
+    href: '/tournaments',
+    where: 'At an event',
+    name: 'Tournaments',
+    text: 'Find an event, register, send your list and see your pairings on your phone. Your results count towards your ranking.',
+    button: 'See tournaments',
+    stage: 'Live' as Stage,
+    status: 'Live for The Old World',
+    picture: tournamentTable,
+  },
+  {
+    href: '/play',
+    where: 'From home',
+    name: 'PLAY',
+    text: 'A 3D table in your browser for games on square bases. Bring a list, send a friend the code and play the full game.',
+    button: 'See PLAY',
+    stage: 'Beta' as Stage,
+    status: 'In beta for The Old World',
+    picture: dragons,
+  },
+];
+
+const GAMES = [
+  { href: '/game-systems/the-old-world', name: 'The Old World' },
+  { href: '/game-systems/kings-of-war', name: 'Kings of War' },
+  { href: '/game-systems/the-9th-age', name: 'The 9th Age' },
+];
+const FEATURES: { name: string; stages: Stage[] }[] = [
+  { name: 'Enter and run tournaments', stages: ['Live', 'Planned', 'Planned'] },
+  { name: 'Rankings and results', stages: ['Live', 'Planned', 'Planned'] },
+  { name: 'Build army lists', stages: ['Live', 'In development', 'In development'] },
+  { name: 'Play online with PLAY', stages: ['Beta', 'In development', 'In development'] },
+];
+
 ---
 
-<Layout title="HammerHub — Warhammer Tournament Hosting, Army Lists & Rankings">
-  <Nav />
-  <main>
-    <HeroSection />
-    <FeaturesSection />
-    <AlreadyLiveSection />
-    <GameSystemsSection />
-    <EmailSignupSection />
-  </main>
-  <Footer />
-</Layout>
+<Page
+  title="HammerHub: tabletop tournaments, and a table online"
+  description="Tournaments, rankings, army lists and online play for tabletop wargames. Live for The Old World, with Kings of War and The 9th Age in development."
+>
+  <section class="pt-10 pb-20 md:pt-38 md:pb-24">
+    <div class="shell">
+      <div class="grid items-end gap-x-16 gap-y-5 lg:grid-cols-[1.4fr_1fr]">
+        <h1 class="headline">Tabletop tournaments, and a table online</h1>
+        <p class="text-lg text-soft">
+          We want more people playing more tabletop games, and meeting each other over them. HammerHub helps you find an
+          event, and gives you a table online for the times you can't get to one.
+        </p>
+      </div>
+      <div class="mt-12 grid gap-6 lg:grid-cols-2">
+        {
+          DOORS.map((door) => (
+            <a
+              href={door.href}
+              class="group relative isolate flex min-h-[520px] items-end overflow-hidden rounded-xl text-foreground"
+            >
+              <Backdrop
+                src={door.picture}
+                first
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                shade="bg-[linear-gradient(0deg,rgba(14,14,26,.97)_22%,rgba(14,14,26,.55)_55%,rgba(14,14,26,.05)_85%)]"
+              />
+              <div class="p-7 md:p-9">
+                <p class="font-bold text-gold">{door.where}</p>
+                <h2 class="mt-1 font-brand text-4xl text-white">{door.name}</h2>
+                <p class="mt-3 max-w-[46ch] text-[17px]">{door.text}</p>
+                <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
+                  <span class="btn-main group-hover:bg-beta">{door.button}</span>
+                  <Status stage={door.stage}>{door.status}</Status>
+                </div>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="band bg-deep">
+    <div class="shell">
+      <h2 class="title">What works for your game system today</h2>
+      <p class="lead">We add each game system in stages. We only call something live when you can use it.</p>
+      <div class="mt-9 overflow-x-auto">
+        <table class="w-full min-w-[640px] text-left text-[17px] [&_td]:py-4 [&_td]:pr-5 [&_th]:py-4 [&_th]:pr-5 [&_tr]:border-b [&_tr]:border-line">
+          <thead>
+            <tr>
+              <th scope="col" class="text-[15px] font-semibold text-muted-foreground">What you can do</th>
+              {GAMES.map(({ href, name }) => <th scope="col"><a href={href} class="text-link">{name}</a></th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {
+              FEATURES.map(({ name, stages }) => (
+                <tr>
+                  <th scope="row" class="text-white">{name}</th>
+                  {stages.map((stage) => <td><Status stage={stage} /></td>)}
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-6 text-soft">
+        Play something else? <a href="/game-systems#ask" class="text-link">Tell us which game system you want next</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="shell grid items-center gap-x-18 gap-y-10 lg:grid-cols-2">
+      <Image
+        src={desertTable}
+        alt="Two armies on a desert table at a tournament"
+        widths={[480, 800, 1200]}
+        sizes="(min-width: 1024px) 50vw, 100vw"
+        class="aspect-4/3 w-full rounded-xl object-cover"
+      />
+      <div>
+        <OwrLogo class="mb-6 -ml-2 size-36" />
+        <h2 class="title">Old World Rankings is where we began</h2>
+        <p class="lead">
+          It's our platform for The Old World, with events, results and lists from around the world. It keeps its own
+          name, its own site and your account.
+        </p>
+        <OwrNumbers class="my-8" />
+        <a href="/old-world-rankings" class="btn-quiet">About Old World Rankings</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative isolate py-26">
+    <Backdrop
+      src={eventGame}
+      shade="bg-[linear-gradient(90deg,rgba(20,20,36,.96)_0%,rgba(20,20,36,.8)_45%,rgba(20,20,36,.15)_85%)]"
+    />
+    <div class="shell">
+      <h2 class="title">Running an event?</h2>
+      <p class="mt-4 mb-7 max-w-[52ch] text-lg">
+        Take registrations and payments, collect lists, draw the rounds and publish the standings, all in one place.
+      </p>
+      <a href="/organisers" class="btn-main">See how hosting works</a>
+    </div>
+  </section>
+
+  <AskForm
+    title="Waiting for your game system?"
+    text="Tell us what you play and where to reach you. We write when it opens for testing, and again when it goes live."
+    button="Tell me when it opens"
+    deep
+  />
+</Page>

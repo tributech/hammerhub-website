@@ -1,0 +1,49 @@
+---
+/** What everyone gets in PLAY, and what PLAY Pro adds. */
+import { PLAY_PRO } from '../pro';
+
+const FREE = [
+  { name: 'The full game', text: 'The table, models, scenery, measuring and dice, against anyone.' },
+  { name: 'Bring your list', text: 'Paste it as text, open a share link or scan a QR code. Pasted text may need a unit or two fixed.' },
+];
+---
+
+<section class="band">
+  <div class="shell">
+    <h2 class="title">Free to play. More with PLAY Pro.</h2>
+    <p class="lead">This is how PLAY will work when it opens to everyone.</p>
+    <div class="mt-12 grid items-start gap-6 lg:grid-cols-[1fr_1.6fr]">
+      <div class="rounded-xl border border-line p-7 md:p-9">
+        <h3 class="font-brand text-3xl text-white">Free</h3>
+        <dl class="mt-6 grid gap-6">
+          {
+            FREE.map(({ name, text }) => (
+              <div>
+                <dt class="text-lg font-bold text-white">{name}</dt>
+                <dd class="mt-1 text-soft">{text}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+      <div class="rounded-xl bg-raised p-7 md:p-9">
+        <h3 class="font-brand text-3xl text-gold">PLAY Pro</h3>
+        <p class="mt-2 text-soft">Everything in Free, plus:</p>
+        <dl class="mt-6 grid gap-x-10 gap-y-6 sm:grid-cols-2">
+          {
+            PLAY_PRO.map(({ name, text }) => (
+              <div>
+                <dt class="text-lg font-bold text-white">{name}</dt>
+                <dd class="mt-1 text-soft">{text}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <a href="/pro" class="btn-pro mt-8">See PLAY Pro</a>
+        <p class="mt-8 border-t border-line pt-6 text-lg font-bold text-white">
+          Want your lists synced into PLAY? That comes with <a href="/pro#hammerhub-pro" class="text-link">HammerHub Pro</a>.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
