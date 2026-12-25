@@ -2,6 +2,7 @@
 /** Why PLAY exists: for the games people can't play in person. */
 import { Image } from 'astro:assets';
 import paintedArmies from '../assets/photos/tournament-table.jpg';
+import Sponsors from './Sponsors.astro';
 import { GALLERY_URL } from '../links';
 
 const REASONS = [
@@ -57,5 +58,6 @@ const REASONS = [
         <span class="mt-5 font-bold text-beta group-hover:underline">Open the gallery</span>
       </div>
     </a>
+    <Sponsors />
   </div>
 </section>
