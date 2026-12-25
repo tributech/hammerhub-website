@@ -1,0 +1,102 @@
+---
+import artilleryLine from '../assets/photos/artillery-line.jpg';
+import tournamentTable from '../assets/photos/tournament-table.jpg';
+import PageHero from '../components/PageHero.astro';
+import PictureBeside from '../components/PictureBeside.astro';
+import Page from '../layouts/Page.astro';
+import { OWR_URL } from '../links';
+
+const WEEKEND = [
+  {
+    when: 'Before',
+    steps: [
+      { name: 'Register and pay', text: 'Join the waitlist if the event is full.' },
+      { name: 'Send your list', text: 'Build it in Battle Builder or paste it in.' },
+    ],
+  },
+  {
+    when: 'On the day',
+    steps: [
+      { name: 'Check in', text: 'From your phone when you arrive.' },
+      { name: 'See your table', text: 'Your opponent, table and list, each round.' },
+      { name: 'Enter the result', text: 'The standings update for everyone.' },
+    ],
+  },
+  {
+    when: 'After',
+    steps: [
+      { name: 'Your ranking moves', text: 'Every counted result changes your rating.' },
+      { name: 'Look back', text: 'Your games, your lists and how you placed.' },
+    ],
+  },
+];
+---
+
+<Page
+  title="Tournaments | HammerHub"
+  description="Find a tournament, register, send your army list and follow your ranking. Live for The Old World on Old World Rankings."
+>
+  <PageHero
+    title="Find an event. Turn up. Play your rounds."
+    text="Everything a tournament player needs, from registration to your place in the rankings. Live today for The Old World on Old World Rankings."
+    picture={tournamentTable}
+  >
+    <a href={OWR_URL} class="btn-main">Find a tournament</a>
+    <a href="/organisers" class="btn-quiet">I run events</a>
+  </PageHero>
+
+  <section class="py-16 md:pb-26">
+    <div class="shell">
+      <h2 class="title">Your weekend, start to finish</h2>
+      <div class="mt-10 grid gap-10 md:grid-cols-3">
+        {
+          WEEKEND.map(({ when, steps }) => (
+            <div>
+              <h3 class="border-b-3 border-gold pb-3 text-2xl font-extrabold text-white">{when}</h3>
+              <dl>
+                {steps.map(({ name, text }) => (
+                  <div class="mt-5">
+                    <dt class="font-bold text-white">{name}</dt>
+                    <dd class="text-soft">{text}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="band bg-deep">
+    <div class="shell">
+      <h2 class="title">Rankings that follow you</h2>
+      <p class="lead">
+        See where you stand in your country and worldwide. We also bring in results from other event platforms, so your
+        record isn't split between them.
+      </p>
+      <a href={OWR_URL} class="btn-quiet mt-6">See the rankings</a>
+    </div>
+  </section>
+
+  <PictureBeside
+    title="In your pocket at the table"
+    text="The iPhone and Android apps show your pairings, take your results and keep your lists with you."
+    picture={artilleryLine}
+    alt="An artillery line beside a stone tower on a tournament table"
+  >
+    <a href="https://www.oldworldrankings.com/app" class="btn-quiet mt-6">Get the app</a>
+  </PictureBeside>
+
+  <section class="pb-26">
+    <div class="shell">
+      <div class="flex flex-wrap items-center justify-between gap-x-10 gap-y-5 rounded-xl border border-line bg-[#12121f] p-8">
+        <div>
+          <h2 class="font-brand text-2xl text-white">Not The Old World?</h2>
+          <p class="mt-1.5 text-soft">We plan to add tournaments for Kings of War and The 9th Age after PLAY.</p>
+        </div>
+        <a href="/games" class="btn-quiet">See every game</a>
+      </div>
+    </div>
+  </section>
+</Page>

@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  /* HammerHub — mirrors the V0 CSS variable theme */
+  /* HammerHub: mirrors the V0 CSS variable theme */
   --color-background: #1a1a2e;
   --color-foreground: #e2e8f0;
   --color-card: #1e1e35;
@@ -13,6 +13,15 @@
   --color-muted: #1e1e35;
   --color-muted-foreground: #94a3b8;
   --color-border: rgba(255, 255, 255, 0.1);
+
+  --color-deep: #141424;
+  --color-raised: #232340;
+  --color-line: #34344f;
+  --color-control: #5b6485;
+  --color-soft: #c3ccda;
+  --color-gold: #ffc35c;
+  --color-live: #6fe3a1;
+  --color-beta: #4fdcec;
 
   /* Typography */
   --font-sans: "Montserrat", system-ui, sans-serif;
@@ -34,4 +43,45 @@ body {
 
 a {
   text-decoration-line: none;
+}
+
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-7xl px-5 md:px-10;
+  }
+  .band {
+    @apply py-18 md:py-26;
+  }
+  .title {
+    @apply font-brand text-3xl leading-tight text-balance text-white md:text-[2.75rem];
+  }
+  .headline {
+    @apply font-brand text-4xl leading-[1.06] text-balance text-white md:text-6xl;
+  }
+  .lead {
+    @apply mt-4 max-w-[60ch] text-lg text-soft;
+  }
+  .btn-main,
+  .btn-quiet {
+    @apply inline-flex min-h-12 items-center justify-center rounded-md px-5 font-bold whitespace-nowrap transition-colors;
+  }
+  .btn-main {
+    @apply bg-primary text-primary-foreground hover:bg-beta;
+  }
+  .btn-quiet {
+    @apply border border-control bg-deep/60 text-foreground hover:border-soft hover:text-white;
+  }
+  .text-link {
+    @apply text-beta underline underline-offset-3 hover:text-white;
+  }
+  .field {
+    @apply mt-1.5 block min-h-12 w-full rounded-md border border-control bg-[#12121f] px-3.5 font-normal text-white;
+  }
 }

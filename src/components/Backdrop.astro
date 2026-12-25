@@ -1,0 +1,32 @@
+---
+/** A picture filling its parent, darkened so the words over it stay readable. */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+  src: ImageMetadata;
+  /** Tailwind gradient classes for the shade over the picture. */
+  shade: string;
+  /** Which part of the picture to keep when it is cropped. */
+  position?: string;
+  /** Set on the first picture of a page, so it loads straight away. */
+  first?: boolean;
+  sizes?: string;
+}
+
+const { src, shade, position = 'center', first = false, sizes = '100vw' } = Astro.props;
+---
+
+<div class="absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+  <Image
+    src={src}
+    alt=""
+    widths={[640, 1080, 1600, 1920]}
+    sizes={sizes}
+    loading={first ? 'eager' : 'lazy'}
+    fetchpriority={first ? 'high' : 'auto'}
+    class="h-full w-full object-cover"
+    style={{ objectPosition: position }}
+  />
+  <div class:list={['absolute inset-0', shade]}></div>
+</div>

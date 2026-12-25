@@ -1,0 +1,63 @@
+---
+import dragonCharge from '../../assets/photos/dragon-charge.jpg';
+import screen from '../../assets/shots/tomb-kings-v-vampires-screen.webp';
+import PageHero from '../../components/PageHero.astro';
+import PictureBeside from '../../components/PictureBeside.astro';
+import StatusList from '../../components/StatusList.astro';
+import Page from '../../layouts/Page.astro';
+import { OWR_URL, PLAY_URL } from '../../links';
+---
+
+<Page
+  title="The Old World | HammerHub"
+  description="Tournaments, rankings and army lists for The Old World on Old World Rankings, and online games with PLAY."
+>
+  <PageHero
+    title="The Old World, at events and online"
+    text="Enter tournaments, follow the rankings and build lists on Old World Rankings. Play the full game online with PLAY."
+    picture={dragonCharge}
+    position="center 35%"
+  >
+    <a href={OWR_URL} class="btn-main">Go to Old World Rankings</a>
+    <a href="/play" class="btn-quiet">See PLAY</a>
+  </PageHero>
+  <StatusList
+    title="The Old World on HammerHub"
+    rows={[
+      {
+        name: 'Tournaments',
+        stage: 'Live',
+        text: 'Find an event near you, register and see your pairings.',
+        link: { href: OWR_URL, label: 'Find an event' },
+      },
+      {
+        name: 'Rankings',
+        stage: 'Live',
+        text: 'Players, armies and match-ups, by country and worldwide.',
+        link: { href: OWR_URL, label: 'See rankings' },
+      },
+      {
+        name: 'Battle Builder',
+        stage: 'Live',
+        text: 'Build a list, check it and share it.',
+        link: { href: OWR_URL, label: 'Build a list' },
+      },
+      {
+        name: 'PLAY',
+        stage: 'Beta',
+        text: 'Set up a 3D table and play a friend, or practise alone.',
+        link: { href: '/play', label: 'See PLAY' },
+      },
+    ]}
+  />
+  <PictureBeside
+    title="One account for both"
+    text="Your Old World Rankings account signs you in to PLAY, and the lists you built come with you."
+    picture={screen}
+    alt="A game of The Old World on the PLAY table, Tomb Kings facing Vampire Counts, with the dice bar and turn controls"
+    credit="Models by Crab Miniatures."
+    deep
+  >
+    <a href={PLAY_URL} class="btn-main mt-6">Sign in to PLAY</a>
+  </PictureBeside>
+</Page>

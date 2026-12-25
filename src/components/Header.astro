@@ -1,0 +1,35 @@
+---
+import { OWR_URL } from '../links';
+
+const PAGES = [
+  { href: '/tournaments', label: 'Tournaments' },
+  { href: '/play', label: 'PLAY' },
+  { href: '/games', label: 'Games' },
+  { href: '/organisers', label: 'For organisers' },
+  { href: '/about', label: 'About' },
+];
+const path = Astro.url.pathname;
+---
+
+<header class="relative z-10 md:absolute md:inset-x-0 md:top-0">
+  <div class="shell flex flex-wrap items-center gap-x-9 gap-y-3 py-4">
+    <a href="/" class="flex items-center gap-3" aria-label="HammerHub home">
+      <img src="/images/hammerhub-mark.svg" alt="" class="h-11 w-auto" />
+      <span class="font-brand text-xl text-foreground">HAMMERHUB</span>
+    </a>
+    <nav aria-label="Main" class="flex flex-wrap gap-x-7 gap-y-1 font-semibold md:ml-auto">
+      {
+        PAGES.map(({ href, label }) => (
+          <a
+            href={href}
+            aria-current={path.startsWith(href) ? 'page' : undefined}
+            class="border-b-2 border-transparent py-2 text-[15px] text-soft hover:text-white aria-[current]:border-primary aria-[current]:text-white"
+          >
+            {label}
+          </a>
+        ))
+      }
+    </nav>
+    <a href={OWR_URL} class="btn-quiet hidden text-[15px] lg:inline-flex">Go to Old World Rankings</a>
+  </div>
+</header>

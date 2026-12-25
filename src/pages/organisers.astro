@@ -1,0 +1,80 @@
+---
+import eventGame from '../assets/photos/event-game.jpg';
+import PageHero from '../components/PageHero.astro';
+import Page from '../layouts/Page.astro';
+import { HOST_URL } from '../links';
+
+const JOBS = [
+  {
+    when: 'Before',
+    items: [
+      { name: 'Registration and payments', text: 'Set the price and the places. Refund from the same screen.' },
+      { name: 'Waitlist', text: 'When someone pulls out, the next player moves up.' },
+      { name: 'Army lists', text: 'Collect them by a deadline and print the whole pack as a PDF.' },
+      { name: 'Teams', text: 'Run singles or team events.' },
+    ],
+  },
+  {
+    when: 'On the day',
+    items: [
+      { name: 'Check-in', text: 'See who has arrived before you draw round one.' },
+      { name: 'Pairings', text: 'Swiss pairings, with a live draw you can put on the big screen.' },
+      { name: 'Changes', text: 'Handle drops, byes and corrections without starting again.' },
+      { name: 'Messages', text: 'Tell every player at once when the round moves.' },
+    ],
+  },
+  {
+    when: 'After',
+    items: [
+      { name: 'Standings', text: 'Battle points, painting and sports scores added up for you.' },
+      { name: 'Rankings', text: 'Results go straight to the player rankings.' },
+      { name: 'Next year', text: 'Copy the event and change the date.' },
+    ],
+  },
+];
+---
+
+<Page
+  title="For organisers | HammerHub"
+  description="Registrations, payments, army lists, pairings and standings for your tournament, in one place. Available for The Old World."
+>
+  <PageHero
+    title="Run the event, not the spreadsheet"
+    text="Registrations, payments, lists, pairings and standings in one place. Available now for The Old World."
+    picture={eventGame}
+    position="center 60%"
+  >
+    <a href={HOST_URL} class="btn-main">Host an event</a>
+  </PageHero>
+
+  <section class="py-16 md:pb-26">
+    <div class="shell">
+      <h2 class="title mb-11">What it takes off your hands</h2>
+      {
+        JOBS.map(({ when, items }) => (
+          <div class="grid gap-x-12 gap-y-4 border-t border-line py-9 lg:grid-cols-[220px_1fr]">
+            <h3 class="font-brand text-3xl text-gold">{when}</h3>
+            <dl class="grid gap-x-12 gap-y-6 md:grid-cols-2">
+              {items.map(({ name, text }) => (
+                <div>
+                  <dt class="text-lg font-bold text-white">{name}</dt>
+                  <dd class="text-soft">{text}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="band bg-deep">
+    <div class="shell flex flex-wrap items-center justify-between gap-x-18 gap-y-8">
+      <div>
+        <h2 class="title">Running another game?</h2>
+        <p class="lead">We plan to add hosting for Kings of War and The 9th Age. Tell us which game you run.</p>
+      </div>
+      <a href="/games#ask" class="btn-main">Tell us your game</a>
+    </div>
+  </section>
+</Page>

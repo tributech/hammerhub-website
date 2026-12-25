@@ -1,0 +1,106 @@
+---
+import { Image } from 'astro:assets';
+import guns from '../assets/shots/cathay-guns-under-attack-guns.webp';
+import banner from '../assets/shots/cathay-v-chaos-banner.webp';
+import table from '../assets/shots/cathay-v-chaos-table.webp';
+import catapult from '../assets/shots/tomb-kings-catapult-raid-catapult.webp';
+import melee from '../assets/shots/tomb-kings-catapult-raid-melee.webp';
+import screen from '../assets/shots/tomb-kings-v-vampires-screen.webp';
+import Backdrop from '../components/Backdrop.astro';
+import GameCards from '../components/GameCards.astro';
+import Page from '../layouts/Page.astro';
+import { PLAY_URL } from '../links';
+
+const STEPS = [
+  {
+    name: 'Bring your army',
+    text: "Paste a list, open a share link or scan a QR code. You see every unit that matched, and fix any that didn't.",
+  },
+  {
+    name: 'Pick a table',
+    text: 'Choose a map, place terrain or let PLAY generate it. Send your friend the code, or leave the seat open.',
+  },
+  {
+    name: 'Play the game',
+    text: 'Move, wheel, measure and roll with dice both players can see. Friends can watch, and you get a battle report at the end.',
+  },
+];
+---
+
+<Page
+  title="PLAY: a 3D tabletop in your browser | HammerHub"
+  description="Bring your army list, roll your dice and play the whole game online with a friend. In beta for The Old World."
+>
+  <section class="relative isolate pt-16 md:pt-42">
+    <div class="absolute inset-x-0 top-0 -z-10 h-full max-h-[900px]">
+      <Backdrop
+        src={banner}
+        first
+        shade="bg-[linear-gradient(180deg,rgba(26,26,46,.35)_0%,rgba(26,26,46,0)_22%,rgba(26,26,46,0)_52%,#1a1a2e_100%),linear-gradient(90deg,rgba(26,26,46,.94)_0%,rgba(26,26,46,.74)_40%,rgba(26,26,46,0)_72%)] max-md:bg-background/70"
+      />
+    </div>
+    <div class="shell">
+      <div class="max-w-[660px]">
+        <h1 class="headline">Set up the table. Your opponent can be anywhere.</h1>
+        <p class="mt-6 max-w-[54ch] text-lg">
+          HammerHub PLAY is a 3D tabletop in your browser. Bring your army list, roll your dice and play the whole game
+          with a friend, whatever city they live in.
+        </p>
+        <a href={PLAY_URL} class="btn-main mt-8">Sign in with Old World Rankings</a>
+        <p class="mt-4 text-[15px] text-soft">PLAY is in beta, and we are letting testers in a few at a time.</p>
+      </div>
+      <Image
+        src={screen}
+        alt="A game of The Old World on the PLAY table, Tomb Kings facing Vampire Counts, with the dice bar and turn controls"
+        widths={[640, 1080, 1600, 1920]}
+        sizes="(min-width: 1280px) 1200px, 100vw"
+        class="mt-18 h-auto w-full rounded-xl border border-line"
+      />
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="shell">
+      <h2 class="title">Built for armies on square bases</h2>
+      <p class="lead">
+        Blocks that wheel, charge and flank are what this table does best. The Old World is in beta now, and we're
+        building two more games.
+      </p>
+      <GameCards pictures={{ oldWorld: guns, kingsOfWar: melee, ninthAge: catapult }} />
+      <p class="mt-8 text-soft">
+        Playing on round bases? <a href="/games#ask" class="text-link">Ask for your game</a> and we'll tell you what we
+        can offer it.
+      </p>
+    </div>
+  </section>
+
+  <section class="band bg-deep">
+    <div class="shell grid items-center gap-x-18 gap-y-10 lg:grid-cols-[1fr_1.15fr]">
+      <div>
+        <h2 class="title">From list to first turn</h2>
+        <ol class="mt-9 grid gap-7">
+          {
+            STEPS.map(({ name, text }, index) => (
+              <li class="grid grid-cols-[52px_1fr]">
+                <span aria-hidden="true" class="font-brand text-3xl leading-none text-gold">
+                  {index + 1}
+                </span>
+                <div>
+                  <h3 class="text-xl font-bold text-white">{name}</h3>
+                  <p class="mt-1 text-soft">{text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+      <Image
+        src={table}
+        alt="Grand Cathay and Warriors of Chaos lined up across the PLAY table"
+        widths={[480, 800, 1200]}
+        sizes="(min-width: 1024px) 55vw, 100vw"
+        class="h-auto w-full rounded-xl"
+      />
+    </div>
+  </section>
+</Page>

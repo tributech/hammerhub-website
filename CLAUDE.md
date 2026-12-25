@@ -1,10 +1,10 @@
-# CLAUDE.md — HammerHub Website
+# CLAUDE.md: HammerHub Website
 
-Static marketing / landing page for **hammerhub.com**.
+Static marketing site for **hammerhub.com**.
 
 ## Stack
 - **Framework**: Astro 5 (static output)
-- **Styling**: Tailwind CSS 4 (via `@tailwindcss/vite`, no config file — theme in `src/styles/global.css`)
+- **Styling**: Tailwind CSS 4 (via `@tailwindcss/vite`, no config file: theme in `src/styles/global.css`)
 - **Interactivity**: React (for components needing client-side state)
 - **Package manager**: pnpm exclusively
 - **Node**: v20
@@ -21,54 +21,41 @@ pnpm preview  # Preview production build
 ## Structure
 ```
 src/
-├── components/
-│   ├── Nav.astro
-│   ├── HeroSection.astro
-│   ├── FeaturesSection.astro
-│   ├── AlreadyLiveSection.astro
-│   ├── GameSystemsSection.astro
-│   ├── EmailSignupSection.astro
-│   └── Footer.astro
+├── assets/
+│   ├── photos/                # Tournament photos
+│   └── shots/                 # PLAY pictures, copied from hammerhub-play/marketing/shots
+├── components/                # Header, Footer, PageHero, StatusList, AskForm, ...
 ├── layouts/
-│   └── Layout.astro          # Base HTML, Inter font, GA
+│   ├── Layout.astro           # Base HTML, fonts, meta tags, GA
+│   └── Page.astro             # Layout plus Header and Footer
+├── links.ts                   # Addresses of OWR and PLAY
 ├── pages/
-│   ├── index.astro            # Landing page
-│   └── privacy.astro          # Privacy & Disclaimers
-└── styles/
-    └── global.css             # @theme (HammerHub palette), utility classes
+│   ├── index.astro, tournaments.astro, play.astro, organisers.astro, about.astro, privacy.astro
+│   └── games/                 # Index, the-old-world, kings-of-war, the-9th-age
+└── styles/global.css          # Theme colours and shared classes
 ```
 
 ## Design System
-All brand colours defined in `src/styles/global.css` under `@theme`:
+Colours are the `@theme` tokens in `src/styles/global.css`. Shared classes there: `.shell` (page width),
+`.band` (section spacing), `.headline`, `.title`, `.lead`, `.btn-main`, `.btn-quiet`, `.text-link`, `.field`.
 
-| Token | Value | Usage |
-|-------|-------|-------|
-| `hh-navy` | `#0f0f1a` | Page background |
-| `hh-navy-soft` | `#1a1a2e` | Alternate section bg |
-| `hh-surface` | `#1e1e35` | Card/surface bg |
-| `hh-cyan` | `#00c8dc` | Primary accent / CTA |
-| `hh-border` | `rgba(255,255,255,0.08)` | Default borders |
-| `hh-border-cyan` | `rgba(0,200,220,0.3)` | Highlighted borders |
-| `hh-text-muted` | `#94a3b8` | Body text |
-| `hh-text-dim` | `#64748b` | Placeholder / helper text |
-
-Utility classes: `.btn-cyan`, `.btn-ghost`, `.feature-card`, `.bg-grid` — see `global.css`.
+## Copy
+- Never say or suggest that a game or its publisher is joining or working with HammerHub. Say what we are building.
+- Only call something live when people can use it. The stages are Live, Beta, In development and Planned.
 
 ## Environment Variables
 ```
-PUBLIC_OWR_URL      # OWR app URL (default: https://oldworldrankings.com)
 PUBLIC_GA_ID        # Google Analytics 4 measurement ID (optional)
 ```
 
 ## Netlify Forms
-The email signup uses Netlify Forms. The form name is `notify`.
+The email form (`AskForm.astro`) uses Netlify Forms. The form name is `notify`, and it sends `game` and `email`.
 Submissions appear in the Netlify dashboard under Forms → notify.
-The JS in `EmailSignupSection.astro` submits via fetch for a SPA-like experience,
-with a fallback to native form submission on error.
+Its script sends the form with fetch and says whether it worked.
 
 ## Deployment (Netlify)
 1. Connect the repo in Netlify
 2. Build command: `pnpm build`
 3. Publish directory: `dist`
 4. Node version: 20 (set in `netlify.toml` and `.node-version`)
-5. Set env vars: `PUBLIC_OWR_URL`, optionally `PUBLIC_GA_ID`
+5. Set env vars: optionally `PUBLIC_GA_ID`

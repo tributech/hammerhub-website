@@ -1,0 +1,17 @@
+---
+export type Stage = 'Live' | 'Beta' | 'In development' | 'Planned';
+
+interface Props {
+  stage: Stage;
+}
+
+const TONES: Record<Stage, string> = {
+  Live: 'font-bold text-live',
+  Beta: 'font-bold text-beta',
+  'In development': 'font-bold text-gold',
+  Planned: 'text-muted-foreground',
+};
+const { stage } = Astro.props;
+---
+
+<span class={TONES[stage]}><slot>{stage}</slot></span>

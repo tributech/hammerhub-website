@@ -1,0 +1,36 @@
+---
+import guns from '../../assets/shots/cathay-guns-under-attack-guns.webp';
+import catapult from '../../assets/shots/tomb-kings-catapult-raid-catapult.webp';
+import melee from '../../assets/shots/tomb-kings-catapult-raid-melee.webp';
+import AskForm from '../../components/AskForm.astro';
+import GameCards from '../../components/GameCards.astro';
+import Page from '../../layouts/Page.astro';
+---
+
+<Page
+  title="Games | HammerHub"
+  description="The games HammerHub supports today, the ones we are building, and a form to ask for yours."
+>
+  <section class="pt-10 pb-18 md:pt-40">
+    <div class="shell">
+      <h1 class="headline">Find your game</h1>
+      <p class="lead">We add one game at a time, with its own rules, lists and maps.</p>
+      <h2 class="sr-only">Our games</h2>
+      <GameCards pictures={{ oldWorld: guns, kingsOfWar: melee, ninthAge: catapult }} />
+      <div class="mt-16 rounded-xl border border-line bg-[#12121f] p-8">
+        <h2 class="font-brand text-2xl text-white">Why these three first?</h2>
+        <p class="mt-2 max-w-[80ch] text-soft">
+          PLAY is built for armies on square bases that wheel, charge and flank in blocks. These games share that. Games
+          on round bases, such as Warhammer 40,000, would start with tournaments and rankings.
+        </p>
+      </div>
+    </div>
+  </section>
+  <AskForm
+    title="Ask for your game"
+    text="Not started doesn’t mean never. We use these requests to choose what comes next."
+    button="Ask for this game"
+    game="Warhammer 40,000"
+    deep
+  />
+</Page>

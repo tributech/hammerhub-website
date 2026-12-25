@@ -1,0 +1,81 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import Status, { type Stage } from './Status.astro';
+
+interface Props {
+  pictures: { oldWorld: ImageMetadata; kingsOfWar: ImageMetadata; ninthAge: ImageMetadata };
+}
+
+const { pictures } = Astro.props;
+const GAMES: {
+  href: string;
+  name: string;
+  picture: ImageMetadata;
+  alt: string;
+  status: { stage: Stage; text: string }[];
+  text: string;
+}[] = [
+  {
+    href: '/games/the-old-world',
+    name: 'The Old World',
+    picture: pictures.oldWorld,
+    alt: 'Grand Cathay cannon on a hill with Warriors of Chaos riders behind it',
+    status: [
+      { stage: 'Live', text: 'Tournaments, rankings and lists live' },
+      { stage: 'Beta', text: 'PLAY in beta' },
+    ],
+    text: 'Everything HammerHub does, starting here.',
+  },
+  {
+    href: '/games/kings-of-war',
+    name: 'Kings of War',
+    picture: pictures.kingsOfWar,
+    alt: 'Empire of Dust units in combat with Undead on the PLAY table',
+    status: [
+      { stage: 'In development', text: 'PLAY and lists in development' },
+      { stage: 'Planned', text: 'Tournaments planned' },
+    ],
+    text: 'Big blocks, fast turns and one base per unit. Pictured: Enslaved Guardians and Sandbourne Wyrm Riders.',
+  },
+  {
+    href: '/games/the-9th-age',
+    name: 'The 9th Age',
+    picture: pictures.ninthAge,
+    alt: 'An Undying Dynasties catapult with Vampire Covenant units closing in',
+    status: [
+      { stage: 'In development', text: 'PLAY and lists in development' },
+      { stage: 'Planned', text: 'Tournaments planned' },
+    ],
+    text: 'Ranks, files and flanks, with a community-made rulebook. Pictured: a Charnel Catapult and Dire Wolves.',
+  },
+];
+---
+
+<div class="mt-11 grid gap-6 lg:grid-cols-3">
+  {
+    GAMES.map((game) => (
+      <a href={game.href} class="group flex flex-col overflow-hidden rounded-xl bg-raised">
+        <Image
+          src={game.picture}
+          alt={game.alt}
+          widths={[480, 800]}
+          sizes="(min-width: 1024px) 33vw, 100vw"
+          class="h-60 w-full object-cover"
+        />
+        <div class="flex flex-1 flex-col gap-2 p-7">
+          <h3 class="font-brand text-3xl text-white">{game.name}</h3>
+          <p class="text-[15px]">
+            {game.status.map(({ stage, text }) => (
+              <span class="block">
+                <Status stage={stage}>{text}</Status>
+              </span>
+            ))}
+          </p>
+          <p>{game.text}</p>
+          <span class="mt-auto pt-3 font-bold text-beta group-hover:underline">See {game.name}</span>
+        </div>
+      </a>
+    ))
+  }
+</div>
