@@ -1,6 +1,6 @@
 ---
-/** What everyone gets in PLAY, and what OWR Pro adds. */
-import { PRO_URL } from '../links';
+/** What everyone gets in PLAY, and what HammerHub Pro adds. */
+import { OWR_PRO_URL } from '../links';
 
 const FREE = [
   { name: 'The full game', text: 'The table, models, scenery, measuring and dice, against anyone.' },
@@ -20,7 +20,7 @@ const PRO = [
 
 <section class="band">
   <div class="shell">
-    <h2 class="title">Free to play. More with OWR Pro.</h2>
+    <h2 class="title">Free to play. More with HammerHub Pro.</h2>
     <p class="lead">This is how PLAY will work when it opens to everyone.</p>
     <div class="mt-12 grid items-start gap-6 lg:grid-cols-[1fr_1.6fr]">
       <div class="rounded-xl border border-line p-7 md:p-9">
@@ -37,7 +37,7 @@ const PRO = [
         </dl>
       </div>
       <div class="rounded-xl bg-raised p-7 md:p-9">
-        <h3 class="font-brand text-3xl text-gold">OWR Pro</h3>
+        <h3 class="font-brand text-3xl text-gold">HammerHub Pro</h3>
         <p class="mt-2 text-soft">Everything in Free, plus:</p>
         <dl class="mt-6 grid gap-x-10 gap-y-6 sm:grid-cols-2">
           {
@@ -49,7 +49,9 @@ const PRO = [
             ))
           }
         </dl>
-        <a href={PRO_URL} class="btn-quiet mt-8">See OWR Pro</a>
+        <p class="mt-8 border-t border-line pt-6 text-lg font-bold text-white">
+          Already have <a href={OWR_PRO_URL} class="text-link">OWR Pro</a>? Then you have HammerHub Pro. It's the same upgrade.
+        </p>
       </div>
     </div>
   </div>
