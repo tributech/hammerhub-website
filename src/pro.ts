@@ -1,6 +1,5 @@
-/** What HammerHub Pro adds in PLAY. */
+/** What PLAY Pro adds to online play. List sync is not here: it comes with HammerHub Pro. */
 export const PLAY_PRO = [
-  { name: 'Your lists, synced', text: 'Every list you keep on Old World Rankings, ready to play.' },
   { name: 'Unit colours', text: 'Paint your units to match the army on your shelf.' },
   { name: 'Saved armies', text: 'Keep each army the way you set it up, and bring it back next game.' },
   { name: '2D terrain', text: 'Switch to a flat, top-down table for clean, exact practice games.' },
@@ -9,9 +8,9 @@ export const PLAY_PRO = [
   { name: 'Smaller adverts', text: 'Our sponsors are still there. They just take up less room.' },
 ];
 
-/** What it adds on Old World Rankings: the same upgrade as OWR Pro. Names match its pricing page. */
+/** What HammerHub Pro adds: the same upgrade as OWR Pro. Names match its pricing page. */
 export const PLAYER_PRO = [
-  { name: 'Cloud Sync and Unit Library', text: 'Your lists, games and saved units on every device.' },
+  { name: 'Cloud Sync and Unit Library', text: 'Your lists, games and saved units on every device, and your lists in PLAY.' },
   { name: 'Battle Scorer Game History', text: 'Keep every game you score, not just the one in play.' },
   { name: 'Game Notes and Photos', text: 'Notes, photos and voice notes during a game.' },
   { name: 'List Branching', text: 'Try changes side by side, then keep the version you want.' },

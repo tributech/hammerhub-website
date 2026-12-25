@@ -5,67 +5,86 @@ import Page from '../layouts/Page.astro';
 import { BUY_PRO_URL, OWR_PRO_URL } from '../links';
 import { ORGANISER_PRO, PLAYER_PRO, PLAY_PRO } from '../pro';
 
-const GROUPS = [
-  { title: 'In PLAY', text: 'PLAY is in beta, and we are letting testers in a few at a time. This is what Pro adds when it opens to everyone.', items: PLAY_PRO },
-  { title: 'For players', text: 'On Old World Rankings, available now.', items: PLAYER_PRO },
-  { title: 'For organisers', text: 'On Old World Rankings, available now.', items: ORGANISER_PRO },
+const HAMMERHUB_GROUPS = [
+  { title: 'For players', items: PLAYER_PRO },
+  { title: 'For organisers', items: ORGANISER_PRO },
 ];
 ---
 
 <Page
-  title="HammerHub Pro | HammerHub"
-  description="One upgrade for PLAY and Old World Rankings. Synced lists, unit colours, saved armies, 2D terrain and more."
+  title="Go Pro | HammerHub"
+  description="PLAY Pro for online play. HammerHub Pro for tournaments, army lists and synced lists."
 >
   <PageHero
     title="Go Pro. Make the table yours."
-    text="One upgrade for PLAY and Old World Rankings. Your lists, your colours and your armies, ready for every game."
+    text="PLAY Pro is for playing online. HammerHub Pro is for your lists and tournaments. Take the one you need, or get both for less."
     picture={table}
   >
-    <a href={BUY_PRO_URL} class="btn-pro">Go Pro</a>
-    <p class="flex items-center text-foreground">
-      US$3.50 a month, billed yearly. Or US$6.99 month to month.
-    </p>
+    <a href="#play-pro" class="btn-main">PLAY Pro</a>
+    <a href="#hammerhub-pro" class="btn-pro">HammerHub Pro</a>
   </PageHero>
 
-  <section class="band pb-0">
+  <section id="play-pro" class="band">
     <div class="shell">
-      <div class="rounded-xl border border-gold/50 p-7 md:p-9">
-        <h2 class="font-brand text-3xl text-white">Already have OWR Pro? You're done.</h2>
-        <p class="mt-3 max-w-[60ch] text-lg text-soft">
-          OWR Pro counts as HammerHub Pro. Sign in to PLAY with the same account and there's nothing more to buy.
-        </p>
-      </div>
+      <h2 class="title text-primary">PLAY Pro</h2>
+      <p class="lead">
+        For playing online. Your colours, your armies and better tables to play them on.
+      </p>
+      <p class="mt-4 font-bold text-white">
+        PLAY is in beta. PLAY Pro starts when it opens to everyone.
+      </p>
+      <dl class="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          PLAY_PRO.map(({ name, text }) => (
+            <div>
+              <dt class="text-xl font-extrabold text-white">{name}</dt>
+              <dd class="mt-1.5 text-soft">{text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <a href="/play" class="btn-quiet mt-10">See PLAY</a>
     </div>
   </section>
 
-  {
-    GROUPS.map(({ title, text, items }, index) => (
-      <section class:list={['band', index === 1 && 'bg-deep']}>
-        <div class="shell">
-          <h2 class="title">{title}</h2>
-          <p class="lead">{text}</p>
-          <dl class="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-            {items.map(({ name, text }) => (
-              <div>
-                <dt class="text-xl font-extrabold text-white">{name}</dt>
-                <dd class="mt-1.5 text-soft">{text}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-    ))
-  }
-
-  <section class="band bg-deep">
+  <section id="hammerhub-pro" class="band bg-deep">
     <div class="shell">
-      <h2 class="title">Help us keep building</h2>
+      <h2 class="title text-gold">HammerHub Pro</h2>
       <p class="lead">
-        Pro pays for the work that gets more people playing. You buy it with your Old World Rankings account.
+        For your lists and tournaments. It also syncs your lists into PLAY, ready for your next game.
       </p>
-      <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-        <a href={BUY_PRO_URL} class="btn-pro">Go Pro</a>
+      <p class="mt-4 font-bold text-white">US$3.50 a month, billed yearly. Or US$6.99 month to month.</p>
+      <p class="mt-1 text-soft">Already have OWR Pro? It's the same upgrade, so you have it.</p>
+      <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <a href={BUY_PRO_URL} class="btn-pro">Get HammerHub Pro</a>
         <a href={OWR_PRO_URL} class="text-link">See everything on Old World Rankings</a>
+      </div>
+      {
+        HAMMERHUB_GROUPS.map(({ title, items }) => (
+          <>
+            <h3 class="mt-12 font-brand text-2xl text-white">{title}</h3>
+            <dl class="mt-6 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+              {items.map(({ name, text }) => (
+                <div>
+                  <dt class="text-xl font-extrabold text-white">{name}</dt>
+                  <dd class="mt-1.5 text-soft">{text}</dd>
+                </div>
+              ))}
+            </dl>
+          </>
+        ))
+      }
+    </div>
+  </section>
+
+  <section id="both" class="band">
+    <div class="shell">
+      <div class="rounded-xl border border-gold/50 bg-raised p-7 md:p-10">
+        <h2 class="title">Get both and pay less</h2>
+        <p class="mt-4 max-w-[60ch] text-lg text-soft">
+          Build your list, sync it into PLAY and play it in your own colours. Already have HammerHub Pro or OWR Pro? Add
+          PLAY Pro at the bundle price when it starts.
+        </p>
       </div>
     </div>
   </section>

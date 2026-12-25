@@ -43,8 +43,9 @@ Colours are the `@theme` tokens in `src/styles/global.css`. Shared classes there
 - Never say or suggest that a game or its publisher is joining or working with HammerHub. Say what we are building.
 - The mission leads: more people playing more tabletop games, and meeting each other. PLAY adds to in-person play and to
   building and painting real armies. Never present it as a replacement or a cheaper option.
-- Lists syncing from Old World Rankings into PLAY is a Pro feature. Always say so.
-- The upgrade is called HammerHub Pro. OWR Pro counts as the same upgrade, so nobody pays twice.
+- Lists syncing from Old World Rankings into PLAY comes with HammerHub Pro or OWR Pro, not PLAY Pro.
+- Two upgrades only. HammerHub Pro is the same as OWR Pro: lists, tournaments and syncing lists into PLAY. PLAY Pro is
+  separate and is for online play.
 - PLAY is a tabletop simulator: table, models, scenery, movement, measuring, dice. Never say or suggest it runs, checks
   or replaces a game's rules.
 - Say "game system" for The Old World, Kings of War and so on. "Game" on its own means one game being played.
