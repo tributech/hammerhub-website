@@ -82,6 +82,9 @@ a {
   .btn-quiet {
     @apply border border-control bg-deep/60 text-foreground hover:border-soft hover:text-white;
   }
+  .chip {
+    @apply inline-flex items-center rounded-md border border-control bg-deep px-3 py-1.5 text-sm font-bold text-foreground hover:border-primary hover:text-white;
+  }
   .text-link {
     @apply text-beta underline underline-offset-3 hover:text-white;
   }

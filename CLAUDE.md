@@ -31,6 +31,7 @@ src/
 ├── links.ts                   # Addresses of OWR and PLAY
 ├── pages/
 │   ├── index.astro, tournaments.astro, play.astro, organisers.astro, about.astro, pro.astro, privacy.astro
+│   ├── brand.astro            # Brand kit. Unlisted: noindex and not in the sitemap. Files are in public/brand/
 │   └── game-systems/          # Index, the-old-world, kings-of-war, the-9th-age
 └── styles/global.css          # Theme colours and shared classes
 ```

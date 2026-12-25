@@ -1,0 +1,214 @@
+---
+// Brand kit for sponsors, organisers and partners. Unlisted: noindex, and kept
+// out of the sitemap in astro.config.mjs. Files are in public/brand/.
+import Page from '../layouts/Page.astro';
+
+const LOGOS = [
+  { name: 'Logo, light', use: 'For dark backgrounds.', slug: 'logo-light', dark: true, widths: [512, 1024, 2048] },
+  { name: 'Logo, dark', use: 'For white and light backgrounds.', slug: 'logo-dark', dark: false, widths: [512, 1024, 2048] },
+  { name: 'Mark, light', use: 'When the name is already nearby.', slug: 'mark-light', dark: true, widths: [256, 512, 1024, 2048] },
+  { name: 'Mark, dark', use: 'The same, on light backgrounds.', slug: 'mark-dark', dark: false, widths: [256, 512, 1024, 2048] },
+];
+
+const PARTS = [
+  { name: 'A die', text: 'The whole mark is a cube, because every game we care about comes down to a roll sooner or later.' },
+  { name: 'Two Hs', text: 'One on top and one on the side, for Hammer and Hub.' },
+  { name: 'A sword', text: 'It stands point down where the sides meet, and holds the cube together.' },
+  { name: 'Four squares', text: 'The pips on the die, and the square bases our armies stand on. They are always cyan.' },
+];
+
+const SQUARES = [
+  { name: 'On navy', files: [1024, 2048].map((w) => ({ label: `PNG ${w}`, href: `/brand/solid/hammerhub-mark-on-navy-${w}.png` })) },
+  { name: 'On white', files: [1024, 2048].map((w) => ({ label: `PNG ${w}`, href: `/brand/solid/hammerhub-mark-on-white-${w}.png` })) },
+  { name: 'Icon', files: [{ label: 'PNG 1024', href: '/brand/solid/hammerhub-icon-1024.png' }] },
+];
+
+const COLOURS = [
+  { name: 'Navy', hex: '#1A1A2E', ink: '#ffffff', use: 'Backgrounds, dark logo' },
+  { name: 'Mist', hex: '#E2E8F0', ink: '#1a1a2e', use: 'Light logo, text on navy' },
+  { name: 'Cyan', hex: '#00C8DC', ink: '#0f0f1a', use: 'PLAY, main buttons, the four squares' },
+  { name: 'Gold', hex: '#FFC35C', ink: '#0f0f1a', use: 'HammerHub Pro' },
+];
+
+const SIZES = [24, 32, 48, 64, 96, 128];
+---
+
+<Page title="Brand kit | HammerHub" description="HammerHub logos, colours and fonts to download." noindex>
+  <section class="pt-16 pb-14 md:pt-42">
+    <div class="shell">
+      <h1 class="headline">HammerHub brand kit</h1>
+      <p class="lead">
+        Logos, colours and fonts for your stream, event pack, shop or website. Take the whole kit, or just the file you
+        need.
+      </p>
+      <a href="/brand/hammerhub-brand-kit.zip" download class="btn-main mt-8">Download the full kit (.zip)</a>
+    </div>
+  </section>
+
+  <section class="band bg-deep">
+    <div class="shell grid items-center gap-x-18 gap-y-10 lg:grid-cols-[1fr_1.5fr]">
+      <img src="/brand/svg/hammerhub-mark-light.svg" alt="The HammerHub mark" class="mx-auto w-60 lg:w-80" />
+      <div>
+        <h2 class="title">What's in the logo</h2>
+        <dl class="mt-8 grid gap-x-10 gap-y-7 sm:grid-cols-2">
+          {
+            PARTS.map(({ name, text }) => (
+              <div>
+                <dt class="text-xl font-extrabold text-white">{name}</dt>
+                <dd class="mt-1.5 text-soft">{text}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="shell">
+      <h2 class="title">Logos</h2>
+      <p class="lead">Transparent backgrounds. Use the SVG when you can, because it stays sharp at any size.</p>
+      <div class="mt-10 grid gap-6 md:grid-cols-2">
+        {
+          LOGOS.map(({ name, use, slug, dark, widths }) => (
+            <div class="overflow-hidden rounded-xl border border-line">
+              <div class:list={['grid h-72 place-items-center', dark ? 'bg-background' : 'bg-white']}>
+                <img src={`/brand/svg/hammerhub-${slug}.svg`} alt={`HammerHub ${name.toLowerCase()}`} class="h-48 w-auto" />
+              </div>
+              <div class="bg-raised p-6">
+                <h3 class="text-lg font-bold text-white">{name}</h3>
+                <p class="text-soft">{use}</p>
+                <div class="mt-4 flex flex-wrap gap-2">
+                  <a href={`/brand/svg/hammerhub-${slug}.svg`} download class="chip">SVG</a>
+                  {widths.map((w) => (
+                    <a href={`/brand/png/hammerhub-${slug}-${w}.png`} download class="chip">{`PNG ${w}`}</a>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+
+      <h3 class="mt-16 font-brand text-2xl text-white">Squares</h3>
+      <p class="mt-2 text-soft">Ready for a profile picture, a slide or a social post.</p>
+      <div class="mt-6 grid gap-6 sm:grid-cols-3">
+        {
+          SQUARES.map(({ name, files }) => (
+            <div class="overflow-hidden rounded-xl border border-line">
+              <img src={files[0].href} alt={`HammerHub mark, ${name.toLowerCase()}`} loading="lazy" class="aspect-square w-full" />
+              <div class="bg-raised p-5">
+                <h4 class="font-bold text-white">{name}</h4>
+                <div class="mt-3 flex flex-wrap gap-2">
+                  {files.map(({ label, href }) => <a href={href} download class="chip">{label}</a>)}
+                </div>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="band bg-deep">
+    <div class="shell">
+      <h2 class="title">Sizes</h2>
+      <p class="lead">Below 48 pixels the sword starts to disappear, so use the icon there instead.</p>
+      <div class="mt-10 flex flex-wrap items-end gap-8">
+        {
+          SIZES.map((size) => (
+            <div class="text-center text-sm text-soft">
+              <img
+                src={size < 48 ? '/favicon.svg' : '/brand/svg/hammerhub-mark-light.svg'}
+                alt=""
+                style={`height:${size}px`}
+                class="mx-auto mb-2 w-auto"
+              />
+              {size}px
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="shell">
+      <h2 class="title">Colours</h2>
+      <p class="lead">Click a colour to copy its code.</p>
+      <div class="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
+        {
+          COLOURS.map(({ name, hex, ink, use }) => (
+            <button type="button" data-hex={hex} class="flex flex-col items-stretch overflow-hidden rounded-xl border border-line bg-raised text-left hover:border-primary">
+              <span class="flex h-28 items-end p-4 text-sm font-bold" style={`background:${hex};color:${ink}`}>
+                <span data-copy aria-live="polite">Copy</span>
+              </span>
+              <span class="block p-4">
+                <span class="block font-bold text-white">{name}</span>
+                <span class="block font-mono text-sm">{hex}</span>
+                <span class="mt-1 block text-sm text-soft">{use}</span>
+              </span>
+            </button>
+          ))
+        }
+      </div>
+
+      <h2 class="title mt-24">Fonts</h2>
+      <p class="lead">Both are free on Google Fonts.</p>
+      <div class="mt-10 grid gap-6 lg:grid-cols-2">
+        <div class="rounded-xl border border-line p-7">
+          <p class="font-brand text-4xl text-white">Alfa Slab One</p>
+          <p class="mt-3 text-soft">Headings and the HammerHub name. Short lines only.</p>
+          <a href="https://fonts.google.com/specimen/Alfa+Slab+One" class="chip mt-5">Google Fonts</a>
+        </div>
+        <div class="rounded-xl border border-line p-7">
+          <p class="text-4xl font-extrabold text-white">Montserrat</p>
+          <p class="mt-3 text-soft">Everything else. Regular to read, Bold for buttons and labels.</p>
+          <a href="https://fonts.google.com/specimen/Montserrat" class="chip mt-5">Google Fonts</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band bg-deep">
+    <div class="shell">
+      <div class="grid gap-10 md:grid-cols-2">
+        <div>
+          <h2 class="font-brand text-3xl text-white">Please do</h2>
+          <ul class="mt-5 grid list-disc gap-2.5 pl-5 text-soft">
+            <li>Write HammerHub as one word, with both Hs in capitals.</li>
+            <li>Write PLAY in capitals.</li>
+            <li>Leave clear space around the logo, at least the width of one cyan square.</li>
+            <li>Link it to hammerhub.com when it's online.</li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="font-brand text-3xl text-white">Please don't</h2>
+          <ul class="mt-5 grid list-disc gap-2.5 pl-5 text-soft">
+            <li>Stretch, rotate or crop the logo.</li>
+            <li>Change its colours, or add shadows and outlines.</li>
+            <li>Put the light logo on a light background, or the dark logo on a dark one.</li>
+            <li>Put it over a busy photo without darkening the photo first.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="mt-14 text-soft">
+        Need another size or format? Email <a href="mailto:sponsors@oldworldrankings.com" class="text-link">sponsors@oldworldrankings.com</a>.
+      </p>
+    </div>
+  </section>
+</Page>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-hex]').forEach((button) => {
+    const label = button.querySelector('[data-copy]')!;
+    const hex = button.dataset.hex!;
+    button.addEventListener('click', async () => {
+      label.textContent = await navigator.clipboard.writeText(hex).then(
+        () => 'Copied',
+        () => hex,
+      );
+      setTimeout(() => (label.textContent = 'Copy'), 1500);
+    });
+  });
+</script>

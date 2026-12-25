@@ -2,10 +2,12 @@
 interface Props {
   title: string;
   description: string;
+  /** Keeps the page out of search engines. Leave it out of the sitemap too. */
+  noindex?: boolean;
 }
 
 const gaId = import.meta.env.PUBLIC_GA_ID;
-const { title, description } = Astro.props;
+const { title, description, noindex = false } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, 'https://www.hammerhub.com').href;
 ---
 
@@ -24,6 +26,7 @@ const canonicalURL = new URL(Astro.url.pathname, 'https://www.hammerhub.com').hr
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content="https://www.hammerhub.com/images/opengraph.png" />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonicalURL} />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

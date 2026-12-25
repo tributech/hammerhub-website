@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="286" height="323" viewBox="172 117 286 323" role="img"><title>HammerHub</title><g transform="translate(172.6343 117.6686) scale(0.7453704) translate(-65 -29)"><g stroke-linejoin="miter">
+    <!-- Top face -->
+    <path fill="#1a1a2e" d="M256 35 437 139.5 256 244 75 139.5Z"/>
+    <path fill="none" stroke="#e2e8f0" stroke-width="10" d="M244 237.07 75 139.5 256 35 437 139.5 268 237.07"/>
+    <!-- Symmetric, custom top H, clipped ends align with the isometric edges. -->
+    <path fill="#e2e8f0" d="M192 104 226 84.37V126H286V84.37L320 104V175L286 194.63V149H226V194.63L192 175Z"/>
+    <!-- Left face, slightly separated from the top rim. -->
+    <path fill="#e2e8f0" d="M75 151.5 256 256V453L75 348.5Z"/>
+    <!-- H follows the exact left-face affine transform. -->
+    <path fill="#1a1a2e" transform="matrix(.8660254 .5 0 1 75 151.5)" d="M31 35H65V83H108V35H142V168H108V111H65V168H31Z"/>
+    <!-- Open right face: all four identical square pips use the same projection. -->
+    <g fill="#00c8dc" transform="matrix(.8660254 -.5 0 1 256 244)">
+      <rect x="149" y="15" width="51" height="51"/>
+      <rect x="91" y="64" width="51" height="51"/>
+      <rect x="149" y="108" width="51" height="51"/>
+      <rect x="51" y="145" width="51" height="51"/>
+    </g>
+    <!-- The sword is the central vertical edge. -->
+    <path fill="#1a1a2e" stroke="#e2e8f0" stroke-width="9" d="M244 237.07V291H216V312H244V422L256 450 268 422V312H296V291H268V237.07"/>
+  </g></g></svg>
