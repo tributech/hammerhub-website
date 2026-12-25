@@ -5,7 +5,7 @@ import Page from '../layouts/Page.astro';
 
 const PRODUCTS: { href: string; name: string; stage: Stage; status: string; text: string }[] = [
   {
-    href: '/games/the-old-world',
+    href: '/game-systems/the-old-world',
     name: 'Old World Rankings',
     stage: 'Live',
     status: 'Live',
@@ -19,11 +19,11 @@ const PRODUCTS: { href: string; name: string; stage: Stage; status: string; text
     text: 'The 3D online table for games on square bases.',
   },
   {
-    href: '/games',
-    name: 'More games',
+    href: '/game-systems',
+    name: 'More game systems',
     stage: 'In development',
     status: 'Building for Kings of War and The 9th Age',
-    text: 'The same tools, with each game’s own rules and lists.',
+    text: 'The same tools, with each game system’s own rules and lists.',
   },
 ];
 const QUESTIONS = [
@@ -37,7 +37,7 @@ const QUESTIONS = [
       'No. It is there to get more people to real tables. You practise, try a list and meet opponents online, then build and paint the army and play it in person.',
   },
   {
-    ask: 'Does PLAY know the rules of my game?',
+    ask: 'Does PLAY know the rules of my game system?',
     answer:
       "No. PLAY is a tabletop simulator. It gives you the table, models, scenery, measuring and dice. You and your opponent play the rules, with your own rulebooks.",
   },
@@ -46,9 +46,9 @@ const QUESTIONS = [
     answer: 'No. You sign in to PLAY with your Old World Rankings account.',
   },
   {
-    ask: 'Will you add my game?',
+    ask: 'Will you add my game system?',
     answer: 'We choose from what players and organisers ask for.',
-    link: { href: '/games#ask', label: 'Tell us what you play' },
+    link: { href: '/game-systems#ask', label: 'Tell us what you play' },
   },
   {
     ask: 'Do you work with the game publishers?',

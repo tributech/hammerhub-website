@@ -31,7 +31,7 @@ src/
 ├── links.ts                   # Addresses of OWR and PLAY
 ├── pages/
 │   ├── index.astro, tournaments.astro, play.astro, organisers.astro, about.astro, pro.astro, privacy.astro
-│   └── games/                 # Index, the-old-world, kings-of-war, the-9th-age
+│   └── game-systems/          # Index, the-old-world, kings-of-war, the-9th-age
 └── styles/global.css          # Theme colours and shared classes
 ```
 
@@ -47,6 +47,7 @@ Colours are the `@theme` tokens in `src/styles/global.css`. Shared classes there
 - The upgrade is called HammerHub Pro. OWR Pro counts as the same upgrade, so nobody pays twice.
 - PLAY is a tabletop simulator: table, models, scenery, movement, measuring, dice. Never say or suggest it runs, checks
   or replaces a game's rules.
+- Say "game system" for The Old World, Kings of War and so on. "Game" on its own means one game being played.
 - Only call something live when people can use it. The stages are Live, Beta, In development and Planned.
 
 ## Environment Variables

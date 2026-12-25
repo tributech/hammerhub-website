@@ -34,9 +34,9 @@ const DOORS = [
 ];
 
 const GAMES = [
-  { href: '/games/the-old-world', name: 'The Old World' },
-  { href: '/games/kings-of-war', name: 'Kings of War' },
-  { href: '/games/the-9th-age', name: 'The 9th Age' },
+  { href: '/game-systems/the-old-world', name: 'The Old World' },
+  { href: '/game-systems/kings-of-war', name: 'Kings of War' },
+  { href: '/game-systems/the-9th-age', name: 'The 9th Age' },
 ];
 const FEATURES: { name: string; stages: Stage[] }[] = [
   { name: 'Enter and run tournaments', stages: ['Live', 'Planned', 'Planned'] },
@@ -96,8 +96,8 @@ const NUMBERS = [
 
   <section class="band bg-deep">
     <div class="shell">
-      <h2 class="title">What works for your game today</h2>
-      <p class="lead">We add each game in stages. We only call something live when you can use it.</p>
+      <h2 class="title">What works for your game system today</h2>
+      <p class="lead">We add each game system in stages. We only call something live when you can use it.</p>
       <div class="mt-9 overflow-x-auto">
         <table class="w-full min-w-[640px] text-left text-[17px] [&_td]:py-4 [&_td]:pr-5 [&_th]:py-4 [&_th]:pr-5 [&_tr]:border-b [&_tr]:border-line">
           <thead>
@@ -119,7 +119,7 @@ const NUMBERS = [
         </table>
       </div>
       <p class="mt-6 text-soft">
-        Play something else? <a href="/games#ask" class="text-link">Tell us which game you want next</a>.
+        Play something else? <a href="/game-systems#ask" class="text-link">Tell us which game system you want next</a>.
       </p>
     </div>
   </section>
@@ -169,8 +169,8 @@ const NUMBERS = [
   </section>
 
   <AskForm
-    title="Waiting for your game?"
-    text="Tell us what you play and where to reach you. We write when your game opens for testing, and when it goes live."
+    title="Waiting for your game system?"
+    text="Tell us what you play and where to reach you. We write when it opens for testing, and again when it goes live."
     button="Tell me when it opens"
     deep
   />

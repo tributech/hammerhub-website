@@ -16,7 +16,7 @@ const GAMES = [
   'Star Wars: Legion',
   'The Horus Heresy',
   'A Song of Ice and Fire',
-  'Another game',
+  'Another game system',
 ];
 const { title, text, button, game = GAMES[0], deep = false } = Astro.props;
 ---
@@ -39,7 +39,7 @@ const { title, text, button, game = GAMES[0], deep = false } = Astro.props;
         <input type="hidden" name="form-name" value="notify" />
         <label class="hidden">Leave this empty <input name="bot-field" /></label>
         <label>
-          Your game
+          Your game system
           <select name="game" class="field">
             {GAMES.map((name) => <option selected={name === game}>{name}</option>)}
           </select>
