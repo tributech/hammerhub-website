@@ -9,6 +9,7 @@ import screen from '../assets/shots/tomb-kings-v-vampires-screen.webp';
 import Backdrop from '../components/Backdrop.astro';
 import GameCards from '../components/GameCards.astro';
 import Maker from '../components/Maker.astro';
+import Simulator from '../components/Simulator.astro';
 import WhyPlay from '../components/WhyPlay.astro';
 import Page from '../layouts/Page.astro';
 import { PLAY_URL } from '../links';
@@ -46,7 +47,7 @@ const STEPS = [
         <h1 class="headline">Can't get to a table? Play anyway.</h1>
         <p class="mt-6 max-w-[54ch] text-lg">
           Your best opponent moved overseas. The tournament is two weeks away. Half the army is still on the sprue. Get
-          the game in tonight, on a full 3D table in your browser.
+          the game in tonight, on a 3D tabletop simulator in your browser.
         </p>
         <a href={PLAY_URL} class="btn-main mt-8">Sign in with Old World Rankings</a>
         <p class="mt-4 text-[15px] text-soft">PLAY is in beta, and we are letting testers in a few at a time.</p>
@@ -63,7 +64,9 @@ const STEPS = [
 
   <WhyPlay />
 
-  <section class="band bg-deep">
+  <div class="bg-deep"><Simulator /></div>
+
+  <section class="band">
     <div class="shell">
       <h2 class="title">Built for armies on square bases</h2>
       <p class="lead">
@@ -78,7 +81,7 @@ const STEPS = [
     </div>
   </section>
 
-  <section class="band">
+  <section class="band bg-deep">
     <div class="shell grid items-center gap-x-18 gap-y-10 lg:grid-cols-[1fr_1.15fr]">
       <div>
         <h2 class="title">From list to first turn</h2>
@@ -108,5 +111,5 @@ const STEPS = [
     </div>
   </section>
 
-  <div class="bg-deep"><Maker /></div>
+  <Maker />
 </Page>

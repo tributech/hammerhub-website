@@ -1,0 +1,31 @@
+---
+/** What PLAY gives players, and what it leaves to them. */
+const GIVES = [
+  { name: 'Models and scenery', text: 'Painted armies, terrain and maps, ready to put on the table.' },
+  { name: 'Movement', text: 'Move, wheel, pivot and reform whole units, on their real base sizes.' },
+  { name: 'Measuring', text: 'Check distances, arcs and templates as you would with a tape measure.' },
+  { name: 'Dice', text: 'Roll where both players can see the result.' },
+  { name: 'Your army list', text: 'Bring it in as units on the table. With OWR Pro, your saved lists are there when you sign in.' },
+  { name: 'Rule lookups', text: 'Where we can offer them, look up a unit or a rule without leaving the table.' },
+];
+---
+
+<section class="band">
+  <div class="shell">
+    <h2 class="title">It's a tabletop simulator. You play the rules.</h2>
+    <p class="lead">
+      PLAY gives you the table and everything on it. It doesn't check your moves, work out your combats or tell you who
+      won. You and your opponent do that, with your own rulebooks, just like in person.
+    </p>
+    <dl class="mt-12 grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        GIVES.map(({ name, text }) => (
+          <div>
+            <dt class="text-xl font-extrabold text-white">{name}</dt>
+            <dd class="mt-2 text-soft">{text}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
