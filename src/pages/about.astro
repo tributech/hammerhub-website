@@ -1,11 +1,12 @@
 ---
 import Maker from '../components/Maker.astro';
+import OwrLogo from '../components/OwrLogo.astro';
 import Status, { type Stage } from '../components/Status.astro';
 import Page from '../layouts/Page.astro';
 
 const PRODUCTS: { href: string; name: string; stage: Stage; status: string; text: string }[] = [
   {
-    href: '/game-systems/the-old-world',
+    href: '/old-world-rankings',
     name: 'Old World Rankings',
     stage: 'Live',
     status: 'Live',
@@ -80,6 +81,7 @@ const QUESTIONS = [
           {
             PRODUCTS.map(({ href, name, stage, status, text }) => (
               <a href={href} class="rounded-lg border border-line bg-background p-7 text-soft hover:border-soft">
+                {name === 'Old World Rankings' && <OwrLogo class="float-right -mt-2 -mr-2 ml-3 size-20" />}
                 <h3 class="font-brand text-2xl text-white">{name}</h3>
                 <p class="mt-1 text-[15px]">
                   <Status stage={stage}>{status}</Status>

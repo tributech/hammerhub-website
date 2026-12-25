@@ -28,6 +28,7 @@ const { title, text, picture, alt, credit, deep = false } = Astro.props;
       {credit && <figcaption class="mt-2.5 text-sm text-soft">{credit}</figcaption>}
     </figure>
     <div>
+      <slot name="logo" />
       <h2 class="title">{title}</h2>
       <p class="lead">{text}</p>
       <slot />

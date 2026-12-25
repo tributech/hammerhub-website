@@ -1,6 +1,7 @@
 ---
 import artilleryLine from '../assets/photos/artillery-line.jpg';
 import tournamentTable from '../assets/photos/tournament-table.jpg';
+import OwrLogo from '../components/OwrLogo.astro';
 import PageHero from '../components/PageHero.astro';
 import PictureBeside from '../components/PictureBeside.astro';
 import Page from '../layouts/Page.astro';
@@ -69,13 +70,16 @@ const WEEKEND = [
   </section>
 
   <section class="band bg-deep">
-    <div class="shell">
-      <h2 class="title">Rankings that follow you</h2>
-      <p class="lead">
-        See where you stand in your country and worldwide. We also bring in results from other event platforms, so your
-        record isn't split between them.
-      </p>
-      <a href={OWR_URL} class="btn-quiet mt-6">See the rankings</a>
+    <div class="shell flex flex-col-reverse items-start justify-between gap-8 md:flex-row md:items-center">
+      <div>
+        <h2 class="title">Rankings that follow you</h2>
+        <p class="lead">
+          See where you stand in your country and worldwide. We also bring in results from other event platforms, so your
+          record isn't split between them.
+        </p>
+        <a href={OWR_URL} class="btn-quiet mt-6">See the rankings</a>
+      </div>
+      <OwrLogo class="size-36 md:size-60" alt="Old World Rankings" />
     </div>
   </section>
 

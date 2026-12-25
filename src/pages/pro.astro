@@ -1,5 +1,6 @@
 ---
 import table from '../assets/shots/cathay-v-chaos-dragons.webp';
+import OwrLogo from '../components/OwrLogo.astro';
 import PageHero from '../components/PageHero.astro';
 import Page from '../layouts/Page.astro';
 import { BUY_PRO_URL, OWR_PRO_URL } from '../links';
@@ -54,7 +55,10 @@ const HAMMERHUB_GROUPS = [
         For your lists and tournaments. It also syncs your lists into PLAY, ready for your next game.
       </p>
       <p class="mt-4 font-bold text-white">US$3.50 a month, billed yearly. Or US$6.99 month to month.</p>
-      <p class="mt-1 text-soft">Already have OWR Pro? It's the same upgrade, so you have it.</p>
+      <div class="mt-7 inline-flex items-center gap-5 rounded-xl border border-line bg-raised py-3 pr-7 pl-4">
+        <OwrLogo class="size-20" />
+        <p class="text-lg text-foreground">Already have OWR Pro? It's the same upgrade, so you have it.</p>
+      </div>
       <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
         <a href={BUY_PRO_URL} class="btn-pro">Get HammerHub Pro</a>
         <a href={OWR_PRO_URL} class="text-link">See everything on Old World Rankings</a>

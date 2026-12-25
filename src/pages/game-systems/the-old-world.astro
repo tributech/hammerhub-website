@@ -1,6 +1,7 @@
 ---
 import dragonCharge from '../../assets/photos/dragon-charge.jpg';
 import screen from '../../assets/shots/tomb-kings-v-vampires-screen.webp';
+import OwrLogo from '../../components/OwrLogo.astro';
 import PageHero from '../../components/PageHero.astro';
 import PictureBeside from '../../components/PictureBeside.astro';
 import StatusList from '../../components/StatusList.astro';
@@ -58,6 +59,7 @@ import { OWR_URL, PLAY_URL } from '../../links';
     credit="Models by Crab Miniatures."
     deep
   >
+    <OwrLogo slot="logo" class="mb-6 -ml-2 size-32" />
     <a href={PLAY_URL} class="btn-main mt-6">Sign in to PLAY</a>
   </PictureBeside>
 </Page>
