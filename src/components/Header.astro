@@ -1,9 +1,10 @@
 ---
 import { OWR_URL } from '../links';
+import PlayWordmark from './PlayWordmark.astro';
 
 const PAGES = [
   { href: '/tournaments', label: 'Tournaments' },
-  { href: '/play', label: 'PLAY', accent: true },
+  { href: '/play', label: 'PLAY', wordmark: true },
   { href: '/organisers', label: 'For organisers' },
   { href: '/about', label: 'About' },
 ];
@@ -18,16 +19,16 @@ const path = Astro.url.pathname;
     </a>
     <nav aria-label="Main" class="flex flex-wrap gap-x-7 gap-y-1 font-semibold md:ml-auto">
       {
-        PAGES.map(({ href, label, accent }) => (
+        PAGES.map(({ href, label, wordmark }) => (
           <a
             href={href}
             aria-current={path.startsWith(href) ? 'page' : undefined}
             class:list={[
-              'border-b-2 border-transparent py-2 text-[15px] aria-[current]:border-primary',
-              accent ? 'font-extrabold text-primary hover:text-beta' : 'text-soft hover:text-white aria-[current]:text-white',
+              'flex items-center border-b-2 border-transparent py-2 text-[15px] aria-[current]:border-primary',
+              wordmark ? 'hover:brightness-125' : 'text-soft hover:text-white aria-[current]:text-white',
             ]}
           >
-            {label}
+            {wordmark ? <PlayWordmark class="h-5" /> : label}
           </a>
         ))
       }

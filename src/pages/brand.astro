@@ -10,6 +10,24 @@ const LOGOS = [
   { name: 'Mark, dark', use: 'The same, on light backgrounds.', slug: 'mark-dark', dark: false, widths: [256, 512, 1024, 2048] },
 ];
 
+const PLAY_LOGOS = [
+  { name: 'PLAY logo', use: 'The one to use first.', slug: 'logo', size: 'h-20' },
+  { name: 'PLAY logo, stacked', use: 'For square spaces.', slug: 'stacked', size: 'h-60' },
+  { name: 'PLAY wordmark', use: 'When the HammerHub mark is already nearby.', slug: 'wordmark', size: 'h-20' },
+  { name: 'PLAY with HammerHub', use: 'When people may not know who makes PLAY.', slug: 'with-hammerhub', size: 'h-60' },
+];
+const PLAY_VERSIONS = [
+  { tone: 'light', label: 'Light', background: 'bg-background' },
+  { tone: 'dark', label: 'Dark', background: 'bg-white' },
+];
+
+const PLAY_PARTS = [
+  { name: 'P', text: 'Three pips from a die.' },
+  { name: 'L', text: 'A ruler, for measuring every move.' },
+  { name: 'A', text: 'A target with a direct hit.' },
+  { name: 'Y', text: 'Arrows, for choosing which way to go.' },
+];
+
 const PARTS = [
   { name: 'A die', text: 'The whole mark is a cube, because every game we care about comes down to a roll sooner or later.' },
   { name: 'Two Hs', text: 'One on top and one on the side, for Hammer and Hub.' },
@@ -102,6 +120,59 @@ const SIZES = [24, 32, 48, 64, 96, 128];
                 <div class="mt-3 flex flex-wrap gap-2">
                   {files.map(({ label, href }) => <a href={href} download class="chip">{label}</a>)}
                 </div>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="play" class="band border-t border-line">
+    <div class="shell">
+      <h2 class="title">PLAY logos</h2>
+      <p class="lead">
+        PLAY is our online table, and it has its own logo. Each letter is something you use in a game. Use light on dark
+        backgrounds, and dark on light ones.
+      </p>
+      <dl class="mt-8 grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          PLAY_PARTS.map(({ name, text }) => (
+            <div>
+              <dt class="font-brand text-2xl text-primary">{name}</dt>
+              <dd class="mt-1 text-soft">{text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <div class="mt-10 grid gap-6 md:grid-cols-2">
+        {
+          PLAY_LOGOS.map(({ name, use, slug, size }) => (
+            <div class="overflow-hidden rounded-xl border border-line">
+              <div class="grid grid-cols-2">
+                {PLAY_VERSIONS.map(({ tone, label, background }) => (
+                  <div class:list={['grid h-64 place-items-center p-3', background]}>
+                    <img
+                      src={`/brand/svg/play-${slug}-${tone}.svg`}
+                      alt={`${name}, ${label.toLowerCase()}`}
+                      loading="lazy"
+                      class:list={['w-full object-contain', size]}
+                    />
+                  </div>
+                ))}
+              </div>
+              <div class="bg-raised p-6">
+                <h3 class="text-lg font-bold text-white">{name}</h3>
+                <p class="text-soft">{use}</p>
+                {PLAY_VERSIONS.map(({ tone, label }) => (
+                  <div class="mt-4 flex flex-wrap items-center gap-2">
+                    <span class="w-12 text-sm font-bold text-soft">{label}</span>
+                    <a href={`/brand/svg/play-${slug}-${tone}.svg`} download class="chip">SVG</a>
+                    {[1024, 2048].map((w) => (
+                      <a href={`/brand/png/play-${slug}-${tone}-${w}.png`} download class="chip">{`PNG ${w}`}</a>
+                    ))}
+                  </div>
+                ))}
               </div>
             </div>
           ))

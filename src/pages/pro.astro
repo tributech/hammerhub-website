@@ -2,6 +2,7 @@
 import table from '../assets/shots/cathay-v-chaos-dragons.webp';
 import OwrLogo from '../components/OwrLogo.astro';
 import PageHero from '../components/PageHero.astro';
+import PlayWordmark from '../components/PlayWordmark.astro';
 import Page from '../layouts/Page.astro';
 import { BUY_PRO_URL, OWR_PRO_URL } from '../links';
 import { ORGANISER_PRO, PLAYER_PRO, PLAY_PRO } from '../pro';
@@ -27,7 +28,9 @@ const HAMMERHUB_GROUPS = [
 
   <section id="play-pro" class="band">
     <div class="shell">
-      <h2 class="title text-primary">PLAY Pro</h2>
+      <h2 class="title flex items-center gap-4 text-primary">
+        <PlayWordmark class="h-9 md:h-12" /> Pro
+      </h2>
       <p class="lead">
         For playing online. Your colours, your armies and better tables to play them on.
       </p>

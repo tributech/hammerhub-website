@@ -1,0 +1,10 @@
+---
+/** The PLAY wordmark. Set its height with a class. Don't go below 20px, or the dice and ruler cuts close up. */
+interface Props {
+  class?: string;
+}
+
+const { class: size = 'h-10' } = Astro.props;
+---
+
+<img src="/images/play-wordmark.svg" alt="PLAY" width="369" height="100" class:list={['w-auto', size]} />

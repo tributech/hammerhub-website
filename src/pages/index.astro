@@ -8,6 +8,7 @@ import AskForm from '../components/AskForm.astro';
 import Backdrop from '../components/Backdrop.astro';
 import OwrLogo from '../components/OwrLogo.astro';
 import OwrNumbers from '../components/OwrNumbers.astro';
+import PlayWordmark from '../components/PlayWordmark.astro';
 import Status, { type Stage } from '../components/Status.astro';
 import Page from '../layouts/Page.astro';
 
@@ -26,6 +27,7 @@ const DOORS = [
     href: '/play',
     where: 'From home',
     name: 'PLAY',
+    wordmark: true,
     text: 'A 3D table in your browser for games on square bases. Bring a list, send a friend the code and play the full game.',
     button: 'See PLAY',
     stage: 'Beta' as Stage,
@@ -76,7 +78,9 @@ const FEATURES: { name: string; stages: Stage[] }[] = [
               />
               <div class="p-7 md:p-9">
                 <p class="font-bold text-gold">{door.where}</p>
-                <h2 class="mt-1 font-brand text-4xl text-white">{door.name}</h2>
+                <h2 class="mt-1 font-brand text-4xl text-white">
+                  {door.wordmark ? <PlayWordmark class="mt-3 h-10" /> : door.name}
+                </h2>
                 <p class="mt-3 max-w-[46ch] text-[17px]">{door.text}</p>
                 <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
                   <span class="btn-main group-hover:bg-beta">{door.button}</span>
