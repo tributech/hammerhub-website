@@ -1,10 +1,10 @@
 ---
-import { OWR_URL } from '../links';
+import { PLAY_URL } from '../links';
 import PlayWordmark from './PlayWordmark.astro';
 
 const PAGES = [
-  { href: '/tournaments', label: 'Tournaments' },
   { href: '/play', label: 'PLAY', wordmark: true },
+  { href: '/tournaments', label: 'Tournaments' },
   { href: '/organisers', label: 'For organisers' },
   { href: '/about', label: 'About' },
 ];
@@ -40,6 +40,6 @@ const path = Astro.url.pathname;
         Go Pro
       </a>
     </nav>
-    <a href={OWR_URL} class="btn-quiet hidden text-[15px] xl:inline-flex">Go to Old World Rankings</a>
+    <a href={PLAY_URL} class="btn-main hidden text-[15px] xl:inline-flex">Open PLAY</a>
   </div>
 </header>

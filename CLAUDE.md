@@ -23,6 +23,7 @@ pnpm preview  # Preview production build
 src/
 ├── assets/
 │   ├── photos/                # Tournament photos
+│   ├── owr/                   # Pictures of Old World Rankings. The event cards have dates, so refresh them
 │   └── shots/                 # PLAY pictures, copied from hammerhub-play/marketing/shots
 ├── components/                # Header, Footer, PageHero, StatusList, AskForm, ...
 ├── layouts/
@@ -42,6 +43,11 @@ Colours are the `@theme` tokens in `src/styles/global.css`. Shared classes there
 
 ## Copy
 - Never say or suggest that a game or its publisher is joining or working with HammerHub. Say what we are building.
+- The home page says one thing: HammerHub is the tournament platform for tabletop games. PLAY and Old World Rankings
+  are what people can use now. PLAY comes first and gets the main button. Don't put a table of game systems and their stages there.
+- The Tournaments and For organisers pages show a little of Old World Rankings in pictures, then link there for the rest.
+  Keep them short. Their pictures are in `src/assets/owr/`.
+- Use words players use. Never "a table online" or "online table" for PLAY.
 - The mission leads: more people playing more tabletop games, and meeting each other. PLAY adds to in-person play and to
   building and painting real armies. Never present it as a replacement or a cheaper option.
 - Lists syncing from Old World Rankings into PLAY comes with HammerHub Pro or OWR Pro, not PLAY Pro.

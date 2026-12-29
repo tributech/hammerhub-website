@@ -1,37 +1,12 @@
 ---
+import { Image } from 'astro:assets';
+import battleBoard from '../assets/owr/battle-board.webp';
+import roundResult from '../assets/owr/round-result.webp';
 import eventGame from '../assets/photos/event-game.jpg';
 import PageHero from '../components/PageHero.astro';
+import PictureBeside from '../components/PictureBeside.astro';
 import Page from '../layouts/Page.astro';
-import { HOST_URL } from '../links';
-
-const JOBS = [
-  {
-    when: 'Before',
-    items: [
-      { name: 'Registration and payments', text: 'Set the price and the places. Refund from the same screen.' },
-      { name: 'Waitlist', text: 'When someone pulls out, the next player moves up.' },
-      { name: 'Army lists', text: 'Collect them by a deadline and print the whole pack as a PDF.' },
-      { name: 'Teams', text: 'Run singles or team events.' },
-    ],
-  },
-  {
-    when: 'On the day',
-    items: [
-      { name: 'Check-in', text: 'See who has arrived before you draw round one.' },
-      { name: 'Pairings', text: 'Swiss pairings, with a live draw you can put on the big screen.' },
-      { name: 'Changes', text: 'Handle drops, byes and corrections without starting again.' },
-      { name: 'Messages', text: 'Tell every player at once when the round moves.' },
-    ],
-  },
-  {
-    when: 'After',
-    items: [
-      { name: 'Standings', text: 'Battle points, painting and sports scores added up for you.' },
-      { name: 'Rankings', text: 'Results go straight to the player rankings.' },
-      { name: 'Next year', text: 'Copy the event and change the date.' },
-    ],
-  },
-];
+import { HOST_URL, ORGANISERS_URL } from '../links';
 ---
 
 <Page
@@ -39,42 +14,48 @@ const JOBS = [
   description="Registrations, payments, army lists, pairings and standings for your tournament, in one place. Available for The Old World."
 >
   <PageHero
-    title="Run the event, not the spreadsheet"
-    text="Registrations, payments, lists, pairings and standings in one place. Available now for The Old World."
+    title="Run your event on Old World Rankings"
+    text="Registrations, payments, army lists, pairings and standings in one place. Available now for The Old World."
     picture={eventGame}
     position="center 60%"
   >
     <a href={HOST_URL} class="btn-main">Host an event</a>
+    <a href={ORGANISERS_URL} class="btn-quiet">See how hosting works</a>
   </PageHero>
 
-  <section class="py-16 md:pb-26">
-    <div class="shell">
-      <h2 class="title mb-11">What it takes off your hands</h2>
-      {
-        JOBS.map(({ when, items }) => (
-          <div class="grid gap-x-12 gap-y-4 border-t border-line py-9 lg:grid-cols-[220px_1fr]">
-            <h3 class="font-brand text-3xl text-gold">{when}</h3>
-            <dl class="grid gap-x-12 gap-y-6 md:grid-cols-2">
-              {items.map(({ name, text }) => (
-                <div>
-                  <dt class="text-lg font-bold text-white">{name}</dt>
-                  <dd class="text-soft">{text}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        ))
-      }
+  <PictureBeside
+    title="Put the round on the big screen"
+    text="The Battle Board shows the timer, the scenario and the pairings on a TV or projector. It updates as you run the day."
+    picture={battleBoard}
+    alt="The Battle Board, with the round timer above the scenario and its map"
+  />
+
+  <section class="band bg-deep">
+    <div class="shell grid items-center gap-x-18 gap-y-10 md:grid-cols-[1.25fr_1fr]">
+      <div>
+        <h2 class="title">Players enter their own scores</h2>
+        <p class="lead">
+          You draw the round and everyone gets their table on their phone. When a game ends, the result comes to you.
+        </p>
+      </div>
+      <Image
+        src={roundResult}
+        alt="A finished round on a phone, with the winner and the score breakdown"
+        widths={[330, 660]}
+        sizes="300px"
+        class="mx-auto h-auto w-full max-w-[300px] rounded-[2rem] border-4 border-line"
+      />
     </div>
   </section>
 
-  <section class="band bg-deep">
-    <div class="shell flex flex-wrap items-center justify-between gap-x-18 gap-y-8">
-      <div>
-        <h2 class="title">Running another game system?</h2>
-        <p class="lead">We plan to add hosting for Kings of War and The 9th Age. Tell us which one you run.</p>
+  <section class="band">
+    <div class="shell">
+      <h2 class="title">There's a lot more to it</h2>
+      <p class="lead">Waitlists, list checks, check-in and payments are all explained on Old World Rankings.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href={ORGANISERS_URL} class="btn-main">See how hosting works</a>
+        <a href={HOST_URL} class="btn-quiet">Host an event</a>
       </div>
-      <a href="/game-systems#ask" class="btn-main">Tell us your game system</a>
     </div>
   </section>
 </Page>
