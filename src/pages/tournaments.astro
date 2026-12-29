@@ -1,0 +1,86 @@
+---
+import { Image } from 'astro:assets';
+import ashesOfAutumn from '../assets/owr/event-ashes-of-autumn.webp';
+import battleHub from '../assets/owr/battle-hub.webp';
+import beerhammer from '../assets/owr/event-beerhammer.webp';
+import winterWar from '../assets/owr/event-winter-war.webp';
+import tournamentTable from '../assets/photos/tournament-table.jpg';
+import OwrLogo from '../components/OwrLogo.astro';
+import PageHero from '../components/PageHero.astro';
+import Page from '../layouts/Page.astro';
+import { EVENTS_URL, FEATURES_URL, RANKINGS_URL } from '../links';
+
+// Pictures of real events on Old World Rankings. Swap them for newer ones once they have been played.
+const EVENTS = [
+  { picture: winterWar, alt: 'Welcome to Wrexhammer: Winter War. 30 January 2027, Wrexham, 3 rounds, 20 places' },
+  { picture: beerhammer, alt: 'Beerhammer: War in the West. 13 February 2027, Lowood, Queensland, 3 rounds, 24 places' },
+  { picture: ashesOfAutumn, alt: 'Old Hammer: Ashes of Autumn. 20 March 2027, Sydney, 3 rounds, 50 places' },
+];
+---
+
+<Page
+  title="Tournaments | HammerHub"
+  description="Find a tournament, register, get your pairings on your phone and follow your ranking. Live for The Old World on Old World Rankings."
+>
+  <PageHero
+    title="Find your next tournament"
+    text="Tournaments for The Old World are live on Old World Rankings, with events all over the world."
+    picture={tournamentTable}
+  >
+    <a href={EVENTS_URL} class="btn-main">See upcoming events</a>
+  </PageHero>
+
+  <section class="py-16 md:pb-26">
+    <div class="shell">
+      <h2 class="title">Pick an event and register</h2>
+      <p class="lead">See the date, the place, the rounds and the price. Here are a few that are coming up.</p>
+      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          EVENTS.map(({ picture, alt }) => (
+            <a href={EVENTS_URL} class="overflow-hidden rounded-xl border border-line hover:border-soft">
+              <Image
+                src={picture}
+                alt={alt}
+                widths={[440, 660, 882]}
+                sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                class="h-auto w-full"
+              />
+            </a>
+          ))
+        }
+      </div>
+      <a href={EVENTS_URL} class="btn-quiet mt-8">See all upcoming events</a>
+    </div>
+  </section>
+
+  <section class="band bg-deep">
+    <div class="shell grid items-center gap-x-18 gap-y-10 lg:grid-cols-[1fr_1.25fr]">
+      <div>
+        <h2 class="title">Your round, on your phone</h2>
+        <p class="lead">
+          Your table, your opponent and the round timer are all in the Battle Hub. Enter your score there when the game is
+          done.
+        </p>
+        <a href={FEATURES_URL} class="btn-quiet mt-6">More on Old World Rankings</a>
+      </div>
+      <Image
+        src={battleHub}
+        alt="Three phones showing a round in the Battle Hub: the pairing, the match in play and the result"
+        widths={[480, 967]}
+        sizes="(min-width: 1024px) 55vw, 100vw"
+        class="h-auto w-full"
+      />
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="shell flex flex-col-reverse items-start justify-between gap-8 md:flex-row md:items-center">
+      <div>
+        <h2 class="title">See where you rank</h2>
+        <p class="lead">Your results count towards your ranking, in your country and worldwide.</p>
+        <a href={RANKINGS_URL} class="btn-quiet mt-6">See the rankings</a>
+      </div>
+      <OwrLogo class="size-36 md:size-60" alt="Old World Rankings" />
+    </div>
+  </section>
+</Page>

@@ -1,22 +1,131 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Nav from '../components/Nav.astro';
-import HeroSection from '../components/HeroSection.astro';
-import FeaturesSection from '../components/FeaturesSection.astro';
-import AlreadyLiveSection from '../components/AlreadyLiveSection.astro';
-import GameSystemsSection from '../components/GameSystemsSection.astro';
-import EmailSignupSection from '../components/EmailSignupSection.astro';
-import Footer from '../components/Footer.astro';
+import desertTable from '../assets/photos/desert-table.jpg';
+import eventGame from '../assets/photos/event-game.jpg';
+import dragons from '../assets/shots/cathay-v-chaos-dragons.webp';
+import AskForm from '../components/AskForm.astro';
+import Backdrop from '../components/Backdrop.astro';
+import OwrLogo from '../components/OwrLogo.astro';
+import OwrNumbers from '../components/OwrNumbers.astro';
+import PlayWordmark from '../components/PlayWordmark.astro';
+import Status from '../components/Status.astro';
+import Page from '../layouts/Page.astro';
+import { EVENTS_URL } from '../links';
+
+const CARD = 'group relative isolate flex min-h-[480px] items-end overflow-hidden rounded-xl text-foreground';
+const CARD_SHADE = 'bg-[linear-gradient(0deg,rgba(14,14,26,.97)_25%,rgba(14,14,26,.6)_60%,rgba(14,14,26,.15)_100%)]';
+const CARD_SIZES = '(min-width: 1024px) 50vw, 100vw';
+
+const SIDES = [
+  {
+    name: 'For players',
+    points: [
+      'Find events and register',
+      'Build your list and send it in',
+      'Get your pairings on your phone',
+      'See your ranking, at home and worldwide',
+    ],
+    href: '/tournaments',
+    link: 'How tournaments work',
+  },
+  {
+    name: 'For organisers',
+    points: [
+      'Take registrations and payments',
+      'Collect army lists by a deadline',
+      'Draw each round',
+      'Publish results and standings',
+    ],
+    href: '/organisers',
+    link: 'How hosting works',
+  },
+];
 ---
 
-<Layout title="HammerHub — Warhammer Tournament Hosting, Army Lists & Rankings">
-  <Nav />
-  <main>
-    <HeroSection />
-    <FeaturesSection />
-    <AlreadyLiveSection />
-    <GameSystemsSection />
-    <EmailSignupSection />
-  </main>
-  <Footer />
-</Layout>
+<Page
+  title="HammerHub: the tournament platform for tabletop games"
+  description="Play online in your browser with PLAY, find tournaments and follow your ranking. Starting with The Old World."
+>
+  <section class="relative isolate flex min-h-[620px] items-end pt-24 pb-18 md:min-h-[720px] md:pt-42 md:pb-26">
+    <Backdrop
+      src={eventGame}
+      first
+      shade="bg-[linear-gradient(0deg,#1a1a2e_0%,rgba(26,26,46,.2)_45%,rgba(26,26,46,.6)_100%),linear-gradient(90deg,rgba(26,26,46,.95)_0%,rgba(26,26,46,.75)_45%,rgba(26,26,46,.1)_85%)]"
+    />
+    <div class="shell">
+      <div class="max-w-3xl">
+        <h1 class="headline">The tournament platform for tabletop games</h1>
+        <p class="mt-6 max-w-[54ch] text-lg">
+          Find an event, see how you rank, and get your practice games in online with PLAY, now in private beta. We're
+          starting with The Old World, and more game systems will follow.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="/play" class="btn-main">See PLAY</a>
+          <a href={EVENTS_URL} class="btn-quiet">Find a tournament</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pb-18 md:pb-26">
+    <div class="shell">
+      <h2 class="sr-only">PLAY and Old World Rankings</h2>
+      <div class="grid gap-6 lg:grid-cols-2">
+        <a href="/play" class={CARD}>
+          <Backdrop src={dragons} sizes={CARD_SIZES} shade={CARD_SHADE} />
+          <div class="p-7 md:p-9">
+            <h3><PlayWordmark class="h-12" /></h3>
+            <p class="mt-5 max-w-[46ch] text-[17px]">
+              Play The Old World online, in 3D, in your browser. Bring your list and get a practice game in before the
+              next event.
+            </p>
+            <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
+              <span class="btn-main group-hover:bg-beta">See PLAY</span>
+              <Status stage="Private beta" />
+            </div>
+          </div>
+        </a>
+        <a href="/old-world-rankings" class={CARD}>
+          <Backdrop src={desertTable} sizes={CARD_SIZES} shade={CARD_SHADE} />
+          <div class="p-7 md:p-9">
+            <OwrLogo class="mb-4 -ml-2 size-28" />
+            <h3 class="font-brand text-3xl text-white">Old World Rankings</h3>
+            <p class="mt-3 max-w-[46ch] text-[17px]">
+              Tournaments, rankings and army lists for The Old World. It's the first game system on HammerHub.
+            </p>
+            <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
+              <span class="btn-quiet group-hover:border-soft">See Old World Rankings</span>
+              <Status stage="Live" />
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band bg-deep">
+    <div class="shell">
+      <h2 class="title">Everything a tournament needs</h2>
+      <p class="lead">All of this is live for The Old World today.</p>
+      <OwrNumbers class="mt-9" />
+      <div class="mt-12 grid gap-x-18 gap-y-12 md:grid-cols-2">
+        {
+          SIDES.map(({ name, points, href, link }) => (
+            <div>
+              <h3 class="border-b-3 border-gold pb-3 text-2xl font-extrabold text-white">{name}</h3>
+              <ul class="mt-2 text-lg">
+                {points.map((point) => <li class="border-b border-line py-3.5">{point}</li>)}
+              </ul>
+              <a href={href} class="btn-quiet mt-6">{link}</a>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <AskForm
+    title="Play something else?"
+    text="Tell us which game system you want on HammerHub. We'll email you when there's news."
+    button="Send"
+  />
+</Page>

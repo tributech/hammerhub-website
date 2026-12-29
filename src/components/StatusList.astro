@@ -1,0 +1,30 @@
+---
+import Status, { type Stage } from './Status.astro';
+
+interface Props {
+  title: string;
+  rows: { name: string; stage: Stage; text: string; link?: { href: string; label: string } }[];
+}
+
+const { title, rows } = Astro.props;
+---
+
+<section class="py-16 md:pb-26">
+  <div class="shell">
+    <h2 class="title mb-8">{title}</h2>
+    {
+      rows.map(({ name, stage, text, link }) => (
+        <div class="grid items-center gap-x-7 gap-y-3 border-t border-line py-6 lg:grid-cols-[1.1fr_170px_2fr_190px]">
+          <h3 class="text-xl font-extrabold text-white">{name}</h3>
+          <Status stage={stage} />
+          <p class="text-soft">{text}</p>
+          {link && (
+            <a href={link.href} class="btn-quiet justify-self-start text-[15px] lg:justify-self-stretch">
+              {link.label}
+            </a>
+          )}
+        </div>
+      ))
+    }
+  </div>
+</section>

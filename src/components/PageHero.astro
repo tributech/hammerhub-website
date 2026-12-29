@@ -1,0 +1,32 @@
+---
+import type { ImageMetadata } from 'astro';
+import Backdrop from './Backdrop.astro';
+
+interface Props {
+  title: string;
+  text: string;
+  picture: ImageMetadata;
+  position?: string;
+  /** Names what is in the picture. */
+  caption?: string;
+}
+
+const { title, text, picture, position, caption } = Astro.props;
+---
+
+<section class="relative isolate flex min-h-[600px] items-end pt-24 pb-16 md:pt-36">
+  <Backdrop
+    src={picture}
+    position={position}
+    first
+    shade="bg-[linear-gradient(0deg,#1a1a2e_0%,rgba(26,26,46,.35)_45%,rgba(26,26,46,.6)_100%),linear-gradient(90deg,rgba(26,26,46,.92)_0%,rgba(26,26,46,.6)_45%,rgba(26,26,46,0)_80%)]"
+  />
+  <div class="shell">
+    <div class="max-w-3xl">
+      <h1 class="headline">{title}</h1>
+      <p class="mt-5 max-w-[56ch] text-lg text-foreground">{text}</p>
+      <div class="mt-8 flex flex-wrap gap-3"><slot /></div>
+      {caption && <p class="mt-6 text-sm text-soft">{caption}</p>}
+    </div>
+  </div>
+</section>

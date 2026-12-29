@@ -1,0 +1,40 @@
+---
+import hero from '../../assets/shots/kings-of-war-clash.webp';
+import battle from '../../assets/shots/kings-of-war-block.webp';
+import AskForm from '../../components/AskForm.astro';
+import PageHero from '../../components/PageHero.astro';
+import PictureBeside from '../../components/PictureBeside.astro';
+import PlannedGame from '../../components/PlannedGame.astro';
+import Page from '../../layouts/Page.astro';
+---
+
+<Page
+  title="Kings of War | HammerHub"
+  description="We are building online play and army lists for Kings of War. Leave your email to hear when the first tables open."
+>
+  <PageHero
+    title="We’re building PLAY for Kings of War"
+    text="It isn’t ready yet. Tournaments and rankings come later."
+    picture={hero}
+    position="center"
+    caption="Pictured: Empire of Dust Skeleton Archers on the hill, with Undead Soul Reaver Cavalry behind them."
+  >
+    <a href="#ask" class="btn-main">Tell me when it opens</a>
+    <a href="/play" class="btn-quiet">See PLAY</a>
+  </PageHero>
+  <PlannedGame play="One base per unit, moved and turned the way the rules count it, on the same 3D table." />
+  <PictureBeside
+    title="One unit, one base"
+    text="A horde of Skeleton Spearmen holds off Zombies while Soul Reaver Cavalry hit it in the flank. Every unit stands and moves as one base at its proper size, and nobody has to take models off."
+    picture={battle}
+    alt="A wide block of skeleton spearmen on one base, with red armoured cavalry charging its side"
+    credit="Models by Crab Miniatures. Taken in the development version of PLAY."
+    deep
+  />
+  <AskForm
+    title="Help us test Kings of War"
+    text="Leave your email and we’ll invite you when the first tables open."
+    button="Tell me when it opens"
+    game="Kings of War"
+  />
+</Page>

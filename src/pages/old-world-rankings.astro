@@ -1,0 +1,76 @@
+---
+import tournamentTable from '../assets/photos/desert-table.jpg';
+import Backdrop from '../components/Backdrop.astro';
+import OwrLogo from '../components/OwrLogo.astro';
+import OwrNumbers from '../components/OwrNumbers.astro';
+import Page from '../layouts/Page.astro';
+import { GALLERY_URL, OWR_SITE_URL, OWR_URL } from '../links';
+
+const THINGS = [
+  { name: 'Find a tournament', text: 'See what is on near you, register and send your list.' },
+  { name: 'Follow the rankings', text: 'Where you stand in your country and worldwide.' },
+  { name: 'Build a list', text: 'Battle Builder checks it, and it is ready for your event.' },
+  { name: 'Run an event', text: 'Registrations, pairings and results in one place.' },
+  { name: 'Study the armies', text: 'Win rates and match-ups for every faction.' },
+  { name: 'Show your army', text: 'A gallery of what players have built and painted.', href: GALLERY_URL },
+];
+---
+
+<Page
+  title="Old World Rankings | HammerHub"
+  description="Old World Rankings is the home of tournaments, rankings and army lists for The Old World, made by HammerHub."
+>
+  <section class="relative isolate pt-14 pb-20 md:pt-42 md:pb-28">
+    <Backdrop
+      src={tournamentTable}
+      first
+      shade="bg-[linear-gradient(0deg,#1a1a2e_0%,rgba(26,26,46,.3)_50%,rgba(26,26,46,.6)_100%),linear-gradient(90deg,rgba(26,26,46,.95)_0%,rgba(26,26,46,.8)_50%,rgba(26,26,46,.35)_100%)]"
+    />
+    <div class="shell flex flex-col items-start gap-x-16 gap-y-8 md:flex-row md:items-center">
+      <OwrLogo class="size-40 md:size-72" alt="Old World Rankings" />
+      <div>
+        <h1 class="headline">The home of The Old World's tournaments</h1>
+        <p class="mt-5 max-w-[52ch] text-lg">
+          Old World Rankings began as a simple tournament tracker. Now it's where players find events, build lists and
+          see how they rank. It's the first thing we made, and it's why HammerHub exists.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href={OWR_SITE_URL} class="btn-main">Visit Old World Rankings</a>
+          <a href={OWR_URL} class="btn-quiet">Sign in</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band bg-deep">
+    <div class="shell">
+      <OwrNumbers />
+      <h2 class="title mt-16">What you can do there</h2>
+      <dl class="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          THINGS.map(({ name, text, href }) => (
+            <div>
+              <dt class="text-xl font-extrabold text-white">{name}</dt>
+              <dd class="mt-1.5 text-soft">
+                {text} {href && <a href={href} class="text-link">Open the gallery</a>}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="shell">
+      <h2 class="title">Part of HammerHub, still its own thing</h2>
+      <p class="lead">
+        Old World Rankings keeps its name, its site and your account. That same account signs you in to PLAY.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href={OWR_SITE_URL} class="btn-main">Visit Old World Rankings</a>
+        <a href="/play" class="btn-quiet">See PLAY</a>
+      </div>
+    </div>
+  </section>
+</Page>

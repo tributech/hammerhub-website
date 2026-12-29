@@ -1,0 +1,34 @@
+---
+/** Who makes HammerHub, and the podcast it grew up beside. */
+import { Image } from 'astro:assets';
+import gommo from '../assets/photos/gommo.png';
+import { FANATICS_URL, OWR_URL } from '../links';
+---
+
+<section class="band">
+  <div class="shell grid items-center gap-x-18 gap-y-10 lg:grid-cols-[1fr_1.4fr]">
+    <Image
+      src={gommo}
+      alt="gommo at Warhammer World"
+      widths={[480, 800]}
+      sizes="(min-width: 1024px) 40vw, 100vw"
+      class="h-auto w-full rounded-xl"
+    />
+    <div>
+      <h2 class="title">Made by someone who plays</h2>
+      <div class="mt-5 grid max-w-[60ch] gap-4 text-lg text-soft">
+        <p>
+          I'm gommo. My first love is Orcs &amp; Goblins, all the way back from 3rd edition. I dropped out in early 6th
+          and came back for 8th, just in time to see Warhammer Fantasy killed off. That's why The Old World means so
+          much to me.
+        </p>
+        <p>
+          I'm one of the hosts of <a href={FANATICS_URL} class="text-link">Old World Fanatics</a>, a podcast about The
+          Old World. I also make <a href={OWR_URL} class="text-link">Old World Rankings</a>. PLAY has the same purpose
+          as both: more people at more tables, meeting each other.
+        </p>
+      </div>
+      <a href={FANATICS_URL} class="btn-quiet mt-7">Listen to Old World Fanatics</a>
+    </div>
+  </div>
+</section>

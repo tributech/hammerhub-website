@@ -1,0 +1,12 @@
+---
+/** The Old World Rankings logo. Its words need at least 64px of width to be readable. */
+interface Props {
+  class?: string;
+  /** Leave the name out when it is written right beside the logo. */
+  alt?: string;
+}
+
+const { class: size = 'size-28', alt = '' } = Astro.props;
+---
+
+<img src="/images/owr-logo-white.svg" alt={alt} loading="lazy" class:list={['shrink-0', size]} />
