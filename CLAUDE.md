@@ -56,7 +56,8 @@ Colours are the `@theme` tokens in `src/styles/global.css`. Shared classes there
 - PLAY is a tabletop simulator: table, models, scenery, movement, measuring, dice. Never say or suggest it runs, checks
   or replaces a game's rules.
 - Say "game system" for The Old World, Kings of War and so on. "Game" on its own means one game being played.
-- Only call something live when people can use it. The stages are Live, Beta, In development and Planned.
+- Only call something live when people can use it. PLAY is in private beta, so don't write "Try PLAY" or
+  suggest anyone can get in. The stages are Live, Private beta, In development and Planned.
 
 ## Environment Variables
 ```
