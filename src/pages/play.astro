@@ -13,7 +13,7 @@ import Maker from '../components/Maker.astro';
 import Simulator from '../components/Simulator.astro';
 import WhyPlay from '../components/WhyPlay.astro';
 import Page from '../layouts/Page.astro';
-import { PLAY_URL } from '../links';
+import { PLAY_BETA_URL, PLAY_URL } from '../links';
 
 const STEPS = [
   {
@@ -51,8 +51,11 @@ const STEPS = [
           Your best opponent moved overseas. The tournament is two weeks away. Half the army is still on the sprue. Get
           the game in tonight, on a 3D tabletop simulator in your browser.
         </p>
-        <a href={PLAY_URL} class="btn-main mt-8">Open PLAY</a>
-        <p class="mt-4 text-[15px] text-soft">PLAY is in private beta. We are letting testers in a few at a time.</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href={PLAY_BETA_URL} class="btn-main">Sign up for the private beta</a>
+          <a href={PLAY_URL} class="btn-quiet">Open PLAY</a>
+        </div>
+        <p class="mt-4 text-[15px] text-soft">PLAY is in private beta. We are letting testers in a few at a time. You need an Old World Rankings account to sign up.</p>
       </div>
       <Image
         src={screen}

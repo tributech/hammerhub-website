@@ -1,6 +1,8 @@
 export const OWR_URL = 'https://oldworldrankings.com';
 export const HOST_URL = `${OWR_URL}/host`;
 export const PLAY_URL = 'https://play.hammerhub.com';
+/** Sign-up for PLAY's private beta. We choose who gets in. */
+export const PLAY_BETA_URL = `${OWR_URL}/beta/twjxt2gcub`;
 export const GALLERY_URL = `${OWR_URL}/galleries`;
 export const FANATICS_URL = 'https://www.oldworldfanatics.com';
 export const OWR_PRO_URL = 'https://www.oldworldrankings.com/pricing';
