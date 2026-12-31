@@ -1,13 +1,24 @@
 ---
 // Brand kit for sponsors, organisers and partners. Unlisted: noindex, and kept
 // out of the sitemap in astro.config.mjs. Files are in public/brand/.
+import TransparentSwitch from '../components/TransparentSwitch.astro';
 import Page from '../layouts/Page.astro';
 
+/** Every logo comes twice: transparent, and on solid navy (light) or white (dark). The switch swaps the links. */
+const download = (name: string, tone: string, width?: number) => {
+  const end = width ? `-${width}.png` : '.svg';
+  return {
+    href: `/brand/${width ? 'png' : 'svg'}/${name}-${tone}${end}`,
+    'data-solid': `/brand/solid/${name}-on-${tone === 'light' ? 'navy' : 'white'}${end}`,
+    download: true,
+  };
+};
+
 const LOGOS = [
-  { name: 'Logo, light', use: 'For dark backgrounds.', slug: 'logo-light', dark: true, widths: [512, 1024, 2048] },
-  { name: 'Logo, dark', use: 'For white and light backgrounds.', slug: 'logo-dark', dark: false, widths: [512, 1024, 2048] },
-  { name: 'Mark, light', use: 'When the name is already nearby.', slug: 'mark-light', dark: true, widths: [256, 512, 1024, 2048] },
-  { name: 'Mark, dark', use: 'The same, on light backgrounds.', slug: 'mark-dark', dark: false, widths: [256, 512, 1024, 2048] },
+  { name: 'Logo, light', use: 'For dark backgrounds.', slug: 'logo', tone: 'light', widths: [512, 1024, 2048] },
+  { name: 'Logo, dark', use: 'For white and light backgrounds.', slug: 'logo', tone: 'dark', widths: [512, 1024, 2048] },
+  { name: 'Mark, light', use: 'When the name is already nearby.', slug: 'mark', tone: 'light', widths: [256, 512, 1024, 2048] },
+  { name: 'Mark, dark', use: 'The same, on light backgrounds.', slug: 'mark', tone: 'dark', widths: [256, 512, 1024, 2048] },
 ];
 
 const PLAY_LOGOS = [
@@ -17,8 +28,8 @@ const PLAY_LOGOS = [
   { name: 'PLAY with HammerHub', use: 'When people may not know who makes PLAY.', slug: 'with-hammerhub', size: 'h-60' },
 ];
 const PLAY_VERSIONS = [
-  { tone: 'light', label: 'Light', background: 'bg-background' },
-  { tone: 'dark', label: 'Dark', background: 'bg-white' },
+  { tone: 'light', label: 'Light' },
+  { tone: 'dark', label: 'Dark' },
 ];
 
 const PLAY_PARTS = [
@@ -85,21 +96,25 @@ const SIZES = [24, 32, 48, 64, 96, 128];
   <section class="band">
     <div class="shell">
       <h2 class="title">Logos</h2>
-      <p class="lead">Transparent backgrounds. Use the SVG when you can, because it stays sharp at any size.</p>
+      <p class="lead">
+        Use the SVG when you can, because it stays sharp at any size. Turn off the transparent background to get every logo
+        on solid navy or white.
+      </p>
+      <TransparentSwitch />
       <div class="mt-10 grid gap-6 md:grid-cols-2">
         {
-          LOGOS.map(({ name, use, slug, dark, widths }) => (
+          LOGOS.map(({ name, use, slug, tone, widths }) => (
             <div class="overflow-hidden rounded-xl border border-line">
-              <div class:list={['grid h-72 place-items-center', dark ? 'bg-background' : 'bg-white']}>
-                <img src={`/brand/svg/hammerhub-${slug}.svg`} alt={`HammerHub ${name.toLowerCase()}`} class="h-48 w-auto" />
+              <div class:list={['grid h-72 place-items-center', `on-${tone}`]}>
+                <img src={`/brand/svg/hammerhub-${slug}-${tone}.svg`} alt={`HammerHub ${name.toLowerCase()}`} class="h-48 w-auto" />
               </div>
               <div class="bg-raised p-6">
                 <h3 class="text-lg font-bold text-white">{name}</h3>
                 <p class="text-soft">{use}</p>
                 <div class="mt-4 flex flex-wrap gap-2">
-                  <a href={`/brand/svg/hammerhub-${slug}.svg`} download class="chip">SVG</a>
+                  <a {...download(`hammerhub-${slug}`, tone)} class="chip">SVG</a>
                   {widths.map((w) => (
-                    <a href={`/brand/png/hammerhub-${slug}-${w}.png`} download class="chip">{`PNG ${w}`}</a>
+                    <a {...download(`hammerhub-${slug}`, tone, w)} class="chip">{`PNG ${w}`}</a>
                   ))}
                 </div>
               </div>
@@ -145,13 +160,14 @@ const SIZES = [24, 32, 48, 64, 96, 128];
           ))
         }
       </dl>
+      <TransparentSwitch />
       <div class="mt-10 grid gap-6 md:grid-cols-2">
         {
           PLAY_LOGOS.map(({ name, use, slug, size }) => (
             <div class="overflow-hidden rounded-xl border border-line">
               <div class="grid grid-cols-2">
-                {PLAY_VERSIONS.map(({ tone, label, background }) => (
-                  <div class:list={['grid h-64 place-items-center p-3', background]}>
+                {PLAY_VERSIONS.map(({ tone, label }) => (
+                  <div class:list={['grid h-64 place-items-center p-3', `on-${tone}`]}>
                     <img
                       src={`/brand/svg/play-${slug}-${tone}.svg`}
                       alt={`${name}, ${label.toLowerCase()}`}
@@ -167,9 +183,9 @@ const SIZES = [24, 32, 48, 64, 96, 128];
                 {PLAY_VERSIONS.map(({ tone, label }) => (
                   <div class="mt-4 flex flex-wrap items-center gap-2">
                     <span class="w-12 text-sm font-bold text-soft">{label}</span>
-                    <a href={`/brand/svg/play-${slug}-${tone}.svg`} download class="chip">SVG</a>
+                    <a {...download(`play-${slug}`, tone)} class="chip">SVG</a>
                     {[1024, 2048].map((w) => (
-                      <a href={`/brand/png/play-${slug}-${tone}-${w}.png`} download class="chip">{`PNG ${w}`}</a>
+                      <a {...download(`play-${slug}`, tone, w)} class="chip">{`PNG ${w}`}</a>
                     ))}
                   </div>
                 ))}
@@ -270,7 +286,35 @@ const SIZES = [24, 32, 48, 64, 96, 128];
   </section>
 </Page>
 
+<style>
+  .on-light {
+    --square: #26263d;
+    background-color: #1a1a2e;
+  }
+  .on-dark {
+    --square: #e4e7ec;
+    background-color: #ffffff;
+  }
+  /* The checked pattern that means "see-through" in image editors. */
+  :global(html:not([data-solid-logos])) :is(.on-light, .on-dark) {
+    background-image: repeating-conic-gradient(var(--square) 0 25%, transparent 0 50%);
+    background-size: 24px 24px;
+  }
+</style>
+
 <script>
+  const switches = document.querySelectorAll<HTMLInputElement>('[data-transparent]');
+  const links = document.querySelectorAll<HTMLAnchorElement>('a[data-solid]');
+  const clear = new Map([...links].map((link) => [link, link.href]));
+  const setTransparent = (on: boolean) => {
+    document.documentElement.toggleAttribute('data-solid-logos', !on);
+    switches.forEach((input) => (input.checked = on));
+    links.forEach((link) => (link.href = on ? clear.get(link)! : link.dataset.solid!));
+  };
+  switches.forEach((input) => input.addEventListener('change', () => setTransparent(input.checked)));
+  // Some browsers bring back the last choice on reload.
+  if (switches[0]) setTransparent(switches[0].checked);
+
   document.querySelectorAll<HTMLButtonElement>('[data-hex]').forEach((button) => {
     const label = button.querySelector('[data-copy]')!;
     const hex = button.dataset.hex!;
