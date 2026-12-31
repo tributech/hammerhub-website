@@ -4,21 +4,24 @@
 import TransparentSwitch from '../components/TransparentSwitch.astro';
 import Page from '../layouts/Page.astro';
 
-/** Every logo comes twice: transparent, and on solid navy (light) or white (dark). The switch swaps the links. */
+/**
+ * "Dark" means for dark backgrounds, as in the designer's brand pack. Every logo comes twice: transparent, and on
+ * solid navy (dark) or white (light). The switch swaps the links.
+ */
 const download = (name: string, tone: string, width?: number) => {
   const end = width ? `-${width}.png` : '.svg';
   return {
     href: `/brand/${width ? 'png' : 'svg'}/${name}-${tone}${end}`,
-    'data-solid': `/brand/solid/${name}-on-${tone === 'light' ? 'navy' : 'white'}${end}`,
+    'data-solid': `/brand/solid/${name}-on-${tone === 'dark' ? 'navy' : 'white'}${end}`,
     download: true,
   };
 };
 
 const LOGOS = [
-  { name: 'Logo, light', use: 'For dark backgrounds.', slug: 'logo', tone: 'light', widths: [512, 1024, 2048] },
-  { name: 'Logo, dark', use: 'For white and light backgrounds.', slug: 'logo', tone: 'dark', widths: [512, 1024, 2048] },
-  { name: 'Mark, light', use: 'When the name is already nearby.', slug: 'mark', tone: 'light', widths: [256, 512, 1024, 2048] },
-  { name: 'Mark, dark', use: 'The same, on light backgrounds.', slug: 'mark', tone: 'dark', widths: [256, 512, 1024, 2048] },
+  { name: 'Logo, dark', use: 'For dark backgrounds.', slug: 'logo', tone: 'dark', widths: [512, 1024, 2048] },
+  { name: 'Logo, light', use: 'For white and light backgrounds.', slug: 'logo', tone: 'light', widths: [512, 1024, 2048] },
+  { name: 'Mark, dark', use: 'For dark backgrounds, when the name is already nearby.', slug: 'mark', tone: 'dark', widths: [256, 512, 1024, 2048] },
+  { name: 'Mark, light', use: 'The same, for light backgrounds.', slug: 'mark', tone: 'light', widths: [256, 512, 1024, 2048] },
 ];
 
 const PLAY_LOGOS = [
@@ -28,8 +31,8 @@ const PLAY_LOGOS = [
   { name: 'PLAY with HammerHub', use: 'When people may not know who makes PLAY.', slug: 'with-hammerhub', size: 'h-60' },
 ];
 const PLAY_VERSIONS = [
-  { tone: 'light', label: 'Light' },
   { tone: 'dark', label: 'Dark' },
+  { tone: 'light', label: 'Light' },
 ];
 
 const PLAY_PARTS = [
@@ -53,8 +56,8 @@ const SQUARES = [
 ];
 
 const COLOURS = [
-  { name: 'Navy', hex: '#1A1A2E', ink: '#ffffff', use: 'Backgrounds, dark logo' },
-  { name: 'Mist', hex: '#E2E8F0', ink: '#1a1a2e', use: 'Light logo, text on navy' },
+  { name: 'Navy', hex: '#1A1A2E', ink: '#ffffff', use: 'Backgrounds, logo on white' },
+  { name: 'Mist', hex: '#E2E8F0', ink: '#1a1a2e', use: 'Logo and text on navy' },
   { name: 'Cyan', hex: '#00C8DC', ink: '#0f0f1a', use: 'PLAY, main buttons, the four squares' },
   { name: 'Gold', hex: '#FFC35C', ink: '#0f0f1a', use: 'HammerHub Pro' },
 ];
@@ -76,7 +79,7 @@ const SIZES = [24, 32, 48, 64, 96, 128];
 
   <section class="band bg-deep">
     <div class="shell grid items-center gap-x-18 gap-y-10 lg:grid-cols-[1fr_1.5fr]">
-      <img src="/brand/svg/hammerhub-mark-light.svg" alt="The HammerHub mark" class="mx-auto w-60 lg:w-80" />
+      <img src="/brand/svg/hammerhub-mark-dark.svg" alt="The HammerHub mark" class="mx-auto w-60 lg:w-80" />
       <div>
         <h2 class="title">What's in the logo</h2>
         <dl class="mt-8 grid gap-x-10 gap-y-7 sm:grid-cols-2">
@@ -147,8 +150,8 @@ const SIZES = [24, 32, 48, 64, 96, 128];
     <div class="shell">
       <h2 class="title">PLAY logos</h2>
       <p class="lead">
-        PLAY is our tabletop simulator, and it has its own logo. Each letter is something you use in a game. Use light on dark
-        backgrounds, and dark on light ones.
+        PLAY is our tabletop simulator, and it has its own logo. Each letter is something you use in a game. Use the
+        dark version on dark backgrounds, and the light version on light ones.
       </p>
       <dl class="mt-8 grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
         {
@@ -206,7 +209,7 @@ const SIZES = [24, 32, 48, 64, 96, 128];
           SIZES.map((size) => (
             <div class="text-center text-sm text-soft">
               <img
-                src={size < 48 ? '/favicon.svg' : '/brand/svg/hammerhub-mark-light.svg'}
+                src={size < 48 ? '/favicon.svg' : '/brand/svg/hammerhub-mark-dark.svg'}
                 alt=""
                 style={`height:${size}px`}
                 class="mx-auto mb-2 w-auto"
@@ -274,7 +277,7 @@ const SIZES = [24, 32, 48, 64, 96, 128];
           <ul class="mt-5 grid list-disc gap-2.5 pl-5 text-soft">
             <li>Stretch, rotate or crop the logo.</li>
             <li>Change its colours, or add shadows and outlines.</li>
-            <li>Put the light logo on a light background, or the dark logo on a dark one.</li>
+            <li>Put the dark version on a light background, or the light version on a dark one.</li>
             <li>Put it over a busy photo without darkening the photo first.</li>
           </ul>
         </div>
@@ -287,11 +290,11 @@ const SIZES = [24, 32, 48, 64, 96, 128];
 </Page>
 
 <style>
-  .on-light {
+  .on-dark {
     --square: #26263d;
     background-color: #1a1a2e;
   }
-  .on-dark {
+  .on-light {
     --square: #e4e7ec;
     background-color: #ffffff;
   }
