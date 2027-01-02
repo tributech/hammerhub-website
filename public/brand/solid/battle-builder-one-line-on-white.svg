@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1224" height="164" viewBox="-22 -22 1224 164" role="img"><title>HammerHub-Battle-Builder light navbar</title><rect x="-22" y="-22" width="1224" height="164" fill="#ffffff"/><g transform="translate(10 10) scale(1)"><g transform="translate(0 0) scale(1)"><g transform="scale(0.2336448598130841) translate(-65 -29)"><g stroke-linejoin="miter">
+    <!-- Top face -->
+    <path fill="#ffffff" d="M256 35 437 139.5 256 244 75 139.5Z"/>
+    <path fill="none" stroke="#1a1a2e" stroke-width="10" d="M244 237.07 75 139.5 256 35 437 139.5 268 237.07"/>
+    <!-- Symmetric, custom top H, clipped ends align with the isometric edges. -->
+    <path fill="#1a1a2e" d="M192 104 226 84.37V126H286V84.37L320 104V175L286 194.63V149H226V194.63L192 175Z"/>
+    <!-- Left face, slightly separated from the top rim. -->
+    <path fill="#1a1a2e" d="M75 151.5 256 256V453L75 348.5Z"/>
+    <!-- H follows the exact left-face affine transform. -->
+    <path fill="#ffffff" transform="matrix(.8660254 .5 0 1 75 151.5)" d="M31 35H65V83H108V35H142V168H108V111H65V168H31Z"/>
+    <!-- Open right face: all four identical square pips use the same projection. -->
+    <g fill="#00c8dc" transform="matrix(.8660254 -.5 0 1 256 244)">
+      <rect x="149" y="15" width="51" height="51"/>
+      <rect x="91" y="64" width="51" height="51"/>
+      <rect x="149" y="108" width="51" height="51"/>
+      <rect x="51" y="145" width="51" height="51"/>
+    </g>
+    <!-- The sword is the central vertical edge. -->
+    <path fill="#ffffff" stroke="#1a1a2e" stroke-width="9" d="M244 237.07V291H216V312H244V422L256 450 268 422V312H296V291H268V237.07"/>
+  </g></g></g><g transform="translate(108.91588785046729 0) scale(1)"><g fill="#1a1a2e"><path transform="translate(0 0)" fill-rule="evenodd" d="M0 0H46Q77 0 77 26Q77 43 62 49Q81 54 81 74Q81 100 49 100H0ZM35 14H45V24H55V34H45V44H35V34H25V24H35ZM25 66h31v10h-31Z"/><path transform="translate(88 0)" fill-rule="evenodd" d="M0 100L31 0H59L91 100H64L59 81H32L26 100ZM37 59H54L45 29Z"/><path transform="translate(186 0)" fill-rule="evenodd" d="M0 0H76V25H51V100H25V25H0Z"/><path transform="translate(269 0)" fill-rule="evenodd" d="M0 0H76V25H51V100H25V25H0Z"/><path transform="translate(352 0)" fill-rule="evenodd" d="M0 0H27V75H65V100H0Z"/><path transform="translate(424 0)" fill-rule="evenodd" d="M0 0H70V24H27V38H62V61H27V76H70V100H0Z"/><g transform="translate(524 0) scale(1)"><path transform="translate(0 0)" fill-rule="evenodd" d="M0 0H46Q77 0 77 26Q77 43 62 49Q81 54 81 74Q81 100 49 100H0ZM17 26L23 32L34 19L40 24L23 42L12 32ZM44 20h18v9h-18ZM44 32h15v8h-15ZM17 67L23 73L34 60L40 65L23 83L12 73ZM44 61h18v9h-18ZM44 73h15v8h-15Z"/><path transform="translate(88 0)" fill-rule="evenodd" d="M0 0H27V64Q27 78 40.5 78Q54 78 54 64V0H81V65Q81 100 40.5 100Q0 100 0 65Z"/><path transform="translate(176 0)" fill-rule="evenodd" d="M0 0H27V100H0Z"/><path transform="translate(210 0)" fill-rule="evenodd" d="M0 0H27V75H65V100H0Z"/><path transform="translate(282 0)" fill-rule="evenodd" d="M0 0H37Q80 0 80 50Q80 100 37 100H0ZM27 25V75H36Q54 75 54 50Q54 25 36 25Z"/><path transform="translate(369 0)" fill-rule="evenodd" d="M0 0H70V24H27V38H62V61H27V76H70V100H0Z"/><path transform="translate(446 0)" fill-rule="evenodd" d="M0 0H46Q80 0 80 33Q80 57 59 63L81 100H50L30 66H27V100H0ZM27 23V44H44Q54 44 54 33Q54 23 44 23Z"/></g></g></g></g></svg>
